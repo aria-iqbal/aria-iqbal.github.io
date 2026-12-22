@@ -1,0 +1,1641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05080f">
+<meta name="description" content="Aria Iqbal — Principal Data Engineer and Enterprise Data Architect in Grand Rapids, Michigan. Enterprise data platforms across AWS, Azure and GCP: lakehouse modernization, real-time streaming, governance and AI data infrastructure.">
+<title>Aria Iqbal — Principal Data Engineer | Enterprise Data Architect</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aria Iqbal — Principal Data Engineer">
+<meta property="og:description" content="Enterprise data platforms across AWS, Azure and GCP: 2.5 PB lakehouse modernization, 450M+ events/day streaming, production AI/RAG infrastructure.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2305080f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='24' font-weight='bold' fill='url(%23g)' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080f; --panel:rgba(255,255,255,.04); --panel2:rgba(255,255,255,.07);
+  --line:rgba(148,163,184,.15); --line2:rgba(148,163,184,.3);
+  --ink:#eef2f7; --muted:#a3b0c2; --faint:#71809a;
+  --cyan:#22d3ee; --blue:#60a5fa; --indigo:#818cf8; --green:#34d399;
+  --grad:linear-gradient(92deg,var(--cyan),var(--blue) 55%,var(--indigo));
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;
+  line-height:1.65;overflow-x:clip;padding-bottom:var(--bottom-pad)}
+::selection{background:var(--cyan);color:#03141b}
+a{color:var(--cyan)}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Sora",sans-serif;letter-spacing:-.03em}
+.grad-text{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 7s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ===== animated background ===== */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 25%,transparent 100%);
+          mask-image:radial-gradient(ellipse 90% 65% at 50% 0%,#000 25%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);z-index:0;pointer-events:none}
+.orb-a{width:540px;height:540px;background:rgba(34,211,238,.16);top:-200px;left:-140px;animation:driftA 16s ease-in-out infinite alternate}
+.orb-b{width:480px;height:480px;background:rgba(99,102,241,.15);top:34%;right:-200px;animation:driftB 20s ease-in-out infinite alternate}
+.orb-c{width:400px;height:400px;background:rgba(56,189,248,.1);bottom:-180px;left:34%;animation:driftA 24s ease-in-out infinite alternate-reverse}
+@keyframes driftA{from{transform:translate(0,0) scale(1)}to{transform:translate(90px,60px) scale(1.14)}}
+@keyframes driftB{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-80px,90px) scale(.95)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);z-index:120;
+  transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== preloader (fast, never blocks) ===== */
+#preloader{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;
+  animation:preHide .5s ease 1.5s forwards}
+#preloader.done{opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s}
+@keyframes preHide{to{opacity:0;visibility:hidden}}
+.pre-inner{text-align:center}
+.pre-mark{font-family:"Sora",sans-serif;font-weight:800;font-size:58px;letter-spacing:-.04em;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:prePulse 1s ease-in-out infinite}
+@keyframes prePulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+.pre-bar{width:190px;height:3px;background:rgba(148,163,184,.2);border-radius:99px;margin:20px auto 12px;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;animation:preFill .85s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes preFill{to{width:100%}}
+.pre-inner span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.pre-inner b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan);font-weight:700}
+
+/* ===== custom cursor ===== */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:150;pointer-events:none;border-radius:50%}
+.cursor-dot{width:6px;height:6px;background:var(--cyan)}
+.cursor-ring{width:34px;height:34px;border:1.5px solid rgba(34,211,238,.5);
+  transition:width .25s ease,height .25s ease,border-color .25s ease,background .25s ease}
+.cursor-ring.grow{width:56px;height:56px;border-color:rgba(129,140,248,.85);background:rgba(129,140,248,.08)}
+@media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}
+
+/* ===== nav ===== */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:1px solid transparent;
+  transition:background .35s ease,border-color .35s ease}
+header.nav.scrolled{background:rgba(5,8,15,.8);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav-inner{max-width:1240px;margin-inline:auto;padding:15px clamp(20px,4vw,40px);
+  display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:15px;color:#03141b;
+  background:var(--grad);background-size:200% 200%;animation:gradShift 5s ease infinite}
+.logo b{font-family:"Sora",sans-serif;font-size:17px;display:block;line-height:1.15}
+.logo>span:last-child>span{font-size:11.5px;color:var(--faint);font-weight:600;display:block}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;
+  padding:9px 14px;border-radius:99px;position:relative;transition:color .25s ease,background .25s ease}
+nav.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:2px;
+  background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.6,0,.2,1)}
+nav.links a:hover{color:var(--ink)}
+nav.links a:hover::after,nav.links a.active::after{transform:scaleX(1)}
+nav.links a.active{color:var(--ink);background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+  font-weight:800;font-size:15px;padding:14px 26px;border-radius:99px;cursor:pointer;border:1px solid transparent;
+  min-height:52px;text-align:center;position:relative;overflow:hidden;will-change:transform;
+  transition:box-shadow .3s ease,border-color .3s ease,color .3s ease}
+.btn-grad{background:var(--grad);background-size:200% 200%;color:#03141b;animation:gradShift 6s ease infinite}
+.btn-grad:hover{box-shadow:0 14px 38px rgba(34,211,238,.35),0 4px 16px rgba(129,140,248,.3)}
+.btn-ghost{background:var(--panel);border-color:var(--line2);color:var(--ink);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:0 10px 30px rgba(34,211,238,.16)}
+.btn .shine{position:absolute;top:0;left:-80%;width:50%;height:100%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .6s ease}
+.btn:hover .shine{left:130%}
+.nav-cta{padding:11px 20px;min-height:46px;font-size:14px;margin-left:8px}
+
+main{position:relative;z-index:2}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+section{padding:112px 0 16px;scroll-margin-top:88px}
+.sec-tag{display:inline-flex;align-items:center;gap:9px;font-family:"JetBrains Mono",monospace;
+  font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);padding:7px 15px;border-radius:99px}
+.sec-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none;
+  animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.5)}55%{box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+h2{font-size:clamp(34px,4.8vw,56px);font-weight:800;line-height:1.08;margin:22px 0 0;max-width:21ch}
+.sec-sub{color:var(--muted);font-size:17px;max-width:64ch;margin:18px 0 0;line-height:1.75}
+.chip{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line2);border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.03);
+  transition:color .25s ease,border-color .25s ease,transform .25s ease}
+.chip:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-2px)}
+
+/* ===== hero ===== */
+.hero{padding-top:156px;padding-bottom:26px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(36px,5vw,70px);align-items:center}
+.avail-pill{display:inline-flex;align-items:center;gap:10px;background:var(--panel);
+  border:1px solid var(--line2);border-radius:99px;padding:9px 17px;font-size:13.5px;font-weight:700;backdrop-filter:blur(8px)}
+.avail-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;
+  animation:pulseGreen 1.8s ease-in-out infinite}
+@keyframes pulseGreen{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}55%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.avail-pill span{color:var(--muted);font-weight:600}
+h1{font-size:clamp(58px,8.4vw,106px);font-weight:800;line-height:.99;margin:26px 0 0}
+h1 .line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+h1 .ch{display:inline-block;will-change:transform}
+h1 .grad-line .ch{background:var(--grad);background-size:220% 220%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:gradShift 6s ease infinite}
+.role-rotator{display:flex;align-items:center;gap:12px;margin-top:24px;min-height:26px;
+  font-family:"JetBrains Mono",monospace;font-size:clamp(12.5px,1.8vw,15.5px);font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase}
+.role-rotator .prompt{color:var(--cyan)}
+.caret{width:9px;height:20px;background:var(--cyan);flex:none;animation:caretBlink .85s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.lede{color:var(--muted);font-size:17.5px;line-height:1.78;max-width:56ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;color:var(--faint);font-size:14px;font-weight:700}
+.hero-meta span{display:inline-flex;gap:8px;align-items:center}
+.hero-meta i{width:6px;height:6px;border-radius:50%;background:var(--indigo);flex:none}
+.scroll-cue{display:flex;align-items:center;gap:14px;margin-top:46px;color:var(--faint);
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.scroll-cue .track{width:52px;height:2px;background:rgba(148,163,184,.25);border-radius:2px;overflow:hidden;position:relative}
+.scroll-cue .track i{position:absolute;inset:0;background:var(--grad);transform-origin:0 50%;
+  animation:cueSlide 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cueSlide{0%{transform:scaleX(0);transform-origin:0 50%}55%{transform:scaleX(1);transform-origin:0 50%}
+  56%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+
+/* hero platform card */
+.dash-wrap{position:relative;perspective:1200px}
+.dash-ring{position:absolute;width:340px;height:340px;border-radius:50%;right:-70px;top:-90px;z-index:0;
+  border:1.5px dashed rgba(34,211,238,.3);animation:spinSlow 46s linear infinite;pointer-events:none}
+.dash-ring::after{content:"";position:absolute;top:-5px;left:50%;width:9px;height:9px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.dash-glow{position:absolute;inset:9% -3% -3% 9%;border-radius:32px;z-index:0;
+  background:linear-gradient(135deg,rgba(34,211,238,.32),rgba(129,140,248,.32));
+  filter:blur(44px);opacity:.5;animation:glowPulse 5s ease-in-out infinite alternate}
+@keyframes glowPulse{from{opacity:.36;transform:scale(.98)}to{opacity:.62;transform:scale(1.02)}}
+.dash{position:relative;z-index:1;background:rgba(9,14,26,.86);border:1px solid var(--line2);
+  border-radius:26px;padding:26px;backdrop-filter:blur(18px);
+  box-shadow:0 34px 80px rgba(0,0,0,.55);transform-style:preserve-3d;will-change:transform}
+.dash-head{display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.win-dot{width:11px;height:11px;border-radius:50%;flex:none}
+.dash-head .title{margin-left:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.scale-badge{margin-left:auto;flex:none;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+  letter-spacing:.1em;color:var(--cyan);border:1px solid rgba(34,211,238,.4);
+  background:rgba(34,211,238,.08);padding:5px 12px;border-radius:99px}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:8px;margin:22px 0 4px}
+.pipe-node{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 8px;
+  text-align:center;transition:border-color .3s ease,transform .3s ease}
+.pipe-node:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.pipe-node b{font-family:"Sora",sans-serif;font-size:14px;display:block;white-space:nowrap}
+.pipe-node span{font-size:11px;color:var(--faint);font-weight:700;display:block;margin-top:2px;white-space:nowrap}
+.pipe-arrow{position:relative;width:34px;height:2px;border-radius:2px;overflow:visible;
+  background:linear-gradient(90deg,rgba(34,211,238,.15),rgba(34,211,238,.65),rgba(129,140,248,.15))}
+.pipe-arrow::before{content:"";position:absolute;top:50%;left:0;width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:translate(-50%,-50%);
+  animation:packet 1.7s cubic-bezier(.5,0,.5,1) infinite}
+.pipe-arrow.d2::before{animation-delay:.85s;background:var(--indigo);box-shadow:0 0 10px var(--indigo)}
+@keyframes packet{0%{left:0;opacity:0}18%{opacity:1}82%{opacity:1}100%{left:100%;opacity:0}}
+.pipe-arrow::after{content:"";position:absolute;right:-1px;top:50%;transform:translateY(-50%);
+  border-left:7px solid var(--indigo);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.dash-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.metric b{font-family:"Sora",sans-serif;font-size:27px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1;white-space:nowrap}
+.metric b .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric>span{color:var(--faint);font-size:12px;font-weight:700;display:block;margin-top:6px}
+.spark{margin-top:14px;padding:16px 16px 10px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.spark-head{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.spark-head b{color:var(--cyan)}
+.spark svg{display:block;width:100%;height:64px}
+.spark .area{opacity:0;animation:areaIn 2.4s ease .9s forwards}
+@keyframes areaIn{to{opacity:1}}
+.spark .line-path{stroke-dasharray:620;stroke-dashoffset:620;animation:drawLine 2.6s cubic-bezier(.6,0,.2,1) .5s forwards}
+@keyframes drawLine{to{stroke-dashoffset:0}}
+.spark .end-dot{animation:pulseDot 1.8s ease-in-out infinite}
+.dash-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.float-badge{position:absolute;z-index:2;background:rgba(9,14,26,.94);border:1px solid var(--line2);
+  border-radius:16px;padding:12px 16px;backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.float-badge b{font-family:"Sora",sans-serif;font-size:16px;display:block;line-height:1.2;white-space:nowrap}
+.float-badge span{font-size:11.5px;color:var(--faint);font-weight:700;white-space:nowrap}
+.fb-1{top:-44px;right:8px;animation:floatY 4.5s ease-in-out infinite alternate}
+.fb-2{bottom:-42px;left:14px;animation:floatY 5.5s ease-in-out infinite alternate-reverse}
+@keyframes floatY{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:78px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.stat:hover{transform:translateY(-6px);border-color:var(--line2)}
+.stat:hover::before{transform:scaleX(1)}
+.stat b{font-family:"Sora",sans-serif;font-size:clamp(33px,4vw,47px);font-weight:800;
+  letter-spacing:-.035em;line-height:1;display:block;white-space:nowrap}
+.stat b .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat>span{color:var(--muted);font-size:13.5px;font-weight:700;display:block;margin-top:9px}
+
+/* marquee */
+.marquee{margin-top:82px;border-block:1px solid var(--line);padding:20px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeMove{to{transform:translateX(-50%)}}
+.marquee-track span{font-family:"Sora",sans-serif;font-weight:700;font-size:19px;color:var(--faint);
+  padding:0 26px;display:inline-flex;align-items:center;gap:52px;white-space:nowrap;transition:color .25s ease}
+.marquee-track span:hover{color:var(--ink)}
+.marquee-track span::after{content:"✦";font-size:12px;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<style>
+/* ===== about ===== */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(32px,5vw,64px);margin-top:52px;align-items:start}
+.about-copy p{color:var(--muted);font-size:17px;line-height:1.82;margin:0 0 18px}
+.about-copy p:first-child{font-size:19.5px;color:var(--ink)}
+.about-copy strong{color:var(--ink)}
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.focus-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform;
+  transition:border-color .3s ease}
+.focus-card::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s ease;pointer-events:none;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.14),transparent 65%)}
+.focus-card:hover{border-color:rgba(34,211,238,.45)}
+.focus-card:hover::after{opacity:1}
+.focus-card .n{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.focus-card b{font-family:"Sora",sans-serif;font-size:17.5px;display:block;margin:12px 0 8px;letter-spacing:-.02em}
+.focus-card span{color:var(--muted);font-size:14.5px;line-height:1.65;display:block}
+.more-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:54px}
+
+/* ===== experience ===== */
+.timeline{position:relative;margin-top:60px;padding-left:44px}
+.timeline-line{position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:rgba(148,163,184,.18);border-radius:2px}
+.timeline-fill{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--blue),var(--indigo));
+  transform-origin:top;transform:scaleY(0)}
+.job{position:relative;margin-bottom:26px;background:var(--panel);border:1px solid var(--line);
+  border-radius:26px;padding:clamp(26px,3.5vw,40px);
+  transition:border-color .3s ease,transform .3s ease,background .3s ease}
+.job:hover{border-color:rgba(129,140,248,.45);transform:translateX(6px);background:var(--panel2)}
+.job::before{content:"";position:absolute;left:-37px;top:44px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 0 5px rgba(34,211,238,.14);
+  transition:background .3s ease,box-shadow .3s ease}
+.job:hover::before{background:var(--cyan);box-shadow:0 0 0 9px rgba(34,211,238,.18)}
+.job-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.job-when{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.35);
+  background:rgba(34,211,238,.07);padding:6px 13px;border-radius:99px}
+.job-co{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.job h3{font-size:clamp(22px,3vw,30px);font-weight:800;margin:18px 0 0;line-height:1.2}
+.job h3 .co{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.job .summary{color:var(--muted);font-size:16px;line-height:1.75;margin:12px 0 0;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.job details{margin-top:20px;border-top:1px solid var(--line);padding-top:6px}
+.job summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none;
+  display:inline-flex;gap:11px;align-items:center;padding:10px 0;min-height:44px}
+.job summary::-webkit-details-marker{display:none}
+.job summary .pm{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);flex:none;
+  display:grid;place-items:center;font-size:16px;line-height:1;color:var(--cyan);
+  transition:transform .35s cubic-bezier(.6,0,.2,1),background .3s ease,color .3s ease,border-color .3s ease}
+.job details[open] summary .pm{transform:rotate(45deg);background:var(--grad);color:#03141b;border-color:transparent}
+.job ul{margin:10px 0 6px;padding:0;list-style:none;display:grid;gap:12px;max-width:74ch}
+.job li{color:var(--muted);font-size:15.5px;line-height:1.7;padding-left:26px;position:relative}
+.job li::before{content:"";position:absolute;left:2px;top:11px;width:8px;height:8px;border-radius:2px;
+  background:var(--grad);transform:rotate(45deg)}
+.job li strong{color:var(--ink)}
+
+/* ===== projects ===== */
+.project-grid{display:grid;gap:26px;margin-top:56px}
+.project{position:relative;border-radius:28px;padding:1px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(34,211,238,.55),rgba(148,163,184,.14) 42%,rgba(129,140,248,.55));
+  background-size:220% 220%;transition:background-position .7s ease,transform .4s ease,box-shadow .4s ease}
+.project:hover{background-position:90% 90%;transform:translateY(-6px);
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 14px 44px rgba(34,211,238,.14)}
+.project-inner{background:rgba(8,12,22,.95);border-radius:27px;padding:clamp(28px,4vw,46px);
+  position:relative;overflow:hidden}
+.project-inner::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s ease;pointer-events:none;
+  background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%),rgba(129,140,248,.13),transparent 65%)}
+.project:hover .project-inner::after{opacity:1}
+.project-ghost{position:absolute;right:18px;top:-30px;font-family:"Sora",sans-serif;font-weight:800;
+  font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(148,163,184,.16);
+  pointer-events:none;will-change:transform}
+.case-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;position:relative;z-index:1;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.case-top .cat{color:var(--cyan)}
+.case-top .stack{color:var(--faint);letter-spacing:.03em;text-transform:none;font-size:12px;font-weight:500}
+.project h3{font-size:clamp(26px,3.8vw,42px);font-weight:800;line-height:1.14;margin:20px 0 0;
+  max-width:24ch;position:relative;z-index:1}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,52px);margin-top:28px;position:relative;z-index:1}
+.case-grid h4{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--indigo);margin:0 0 9px}
+.case-grid p{color:var(--muted);font-size:15.5px;line-height:1.75;margin:0}
+.impact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;
+  border-top:1px solid var(--line);padding-top:26px;position:relative;z-index:1}
+.impact b{font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1;
+  font-size:clamp(28px,3.8vw,44px);display:block;white-space:nowrap}
+.impact b .u{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.impact>div>span{color:var(--faint);font-size:12.5px;font-weight:700;display:block;margin-top:7px}
+.github-row{display:flex;flex-wrap:wrap;gap:20px 30px;align-items:center;justify-content:space-between;
+  margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:26px;
+  padding:28px;transition:border-color .3s ease}
+.github-row:hover{border-color:rgba(34,211,238,.4)}
+.gh-id{display:flex;gap:18px;align-items:center;min-width:min(100%,380px)}
+.gh-mark{width:56px;height:56px;flex:none;border-radius:16px;border:1px solid var(--line2);
+  display:grid;place-items:center;color:var(--ink);background:var(--panel2);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.github-row:hover .gh-mark{transform:rotate(-8deg) scale(1.06)}
+.github-row b{font-family:"Sora",sans-serif;font-size:18px;display:block}
+.github-row b a{color:var(--ink);text-decoration:none}
+.github-row b a:hover{color:var(--cyan)}
+.gh-bio{color:var(--muted);font-size:13.5px;line-height:1.6;display:block;max-width:52ch;margin-top:3px}
+.gh-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ===== skills ===== */
+.skill-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:46px 0 26px}
+.skill-tools label{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.skill-search-wrap{flex:1;min-width:min(100%,300px)}
+.skill-search-wrap input{width:100%;background:var(--panel);border:1px solid var(--line2);
+  padding:15px 18px;font-size:15px;color:var(--ink);border-radius:99px;backdrop-filter:blur(8px);
+  transition:border-color .3s ease,box-shadow .3s ease}
+.skill-search-wrap input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.16)}
+.skill-search-wrap input::placeholder{color:var(--faint)}
+.skill-count{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--cyan)}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.skill-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);background:var(--panel2)}
+.skill-card h3{font-size:16.5px;font-weight:800;margin:0 0 18px}
+.skill-card h3 .n{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;display:block;
+  margin-bottom:7px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px}
+.skill-pills span{font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line2);
+  border-radius:99px;padding:7px 13px;background:rgba(255,255,255,.03);cursor:default;
+  transition:color .25s ease,border-color .25s ease,transform .25s ease,background .25s ease}
+.skill-pills span:hover{color:#03141b;background:var(--grad);border-color:transparent;transform:translateY(-2px) scale(1.04)}
+.skill-pills mark{background:rgba(34,211,238,.35);color:var(--ink);padding:0 2px;border-radius:3px}
+.skill-empty{display:none;color:var(--muted);padding:30px;border:1px dashed var(--line2);
+  border-radius:var(--radius);font-size:15.5px;text-align:center}
+.edu{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:26px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px}
+.edu .lbl{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--cyan)}
+.edu b{font-family:"Sora",sans-serif;font-size:17px}
+.edu span{color:var(--muted);font-size:14.5px}
+
+/* ===== contact ===== */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:52px 0 30px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;
+  transition:transform .35s ease,border-color .35s ease}
+.step:hover{transform:translateY(-6px);border-color:rgba(129,140,248,.5)}
+.step .n{font-family:"Sora",sans-serif;font-weight:800;font-size:40px;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step b{display:block;font-size:16.5px;margin:16px 0 7px;font-family:"Sora",sans-serif}
+.step span{color:var(--muted);font-size:14.5px;line-height:1.65;display:block}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(28px,4vw,52px);align-items:start}
+.contact-side{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:32px 30px}
+.contact-side h3{font-size:24px;font-weight:800;margin:0 0 12px}
+.contact-side>p{color:var(--muted);font-size:15.5px;line-height:1.72;margin:0 0 10px}
+.crow{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:18px 2px}
+.crow small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.crow a,.crow b{color:var(--ink);font-weight:800;text-decoration:none;word-break:break-all;font-size:15.5px}
+.crow a:hover{color:var(--cyan)}
+.copy-btn{margin-left:auto;flex:none;background:transparent;border:1px solid var(--line2);border-radius:99px;
+  color:var(--ink);font-weight:800;font-size:13px;padding:9px 16px;cursor:pointer;min-height:40px;
+  transition:border-color .25s ease,color .25s ease}
+.copy-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+form.dm{position:relative;border-radius:26px;padding:1px;overflow:hidden;
+  background:linear-gradient(140deg,rgba(34,211,238,.6),rgba(148,163,184,.14) 45%,rgba(129,140,248,.6));
+  background-size:220% 220%;animation:gradShift 9s ease infinite}
+.dm-inner{background:rgba(8,12,22,.97);border-radius:25px;padding:clamp(28px,3.5vw,40px)}
+.form-tag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cyan)}
+.dm-inner h3{font-size:27px;font-weight:800;margin:12px 0 9px}
+.form-intro{color:var(--muted);font-size:14.5px;line-height:1.68;margin:0 0 26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:800}
+.field label .req{color:var(--cyan)}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.045);border:1px solid var(--line2);
+  padding:14px 16px;font-size:15px;color:var(--ink);width:100%;border-radius:14px;color-scheme:dark;
+  transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
+.field textarea{resize:vertical;min-height:112px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--cyan);
+  box-shadow:0 0 0 4px rgba(34,211,238,.15);background:rgba(255,255,255,.07)}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.dm-inner .btn{width:100%;margin-top:22px;font-size:16px;padding:17px}
+.form-note{color:var(--muted);font-size:13.5px;line-height:1.68;margin:18px 0 0}
+.form-note strong{color:var(--ink)}
+.form-note.success{color:var(--green);font-weight:700}
+
+/* ===== footer ===== */
+footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad));overflow:hidden}
+.foot-giant{font-family:"Sora",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;
+  font-size:clamp(46px,10.2vw,142px);line-height:.95;text-align:center;margin:0;white-space:nowrap;
+  background:linear-gradient(92deg,rgba(34,211,238,.5),rgba(96,165,250,.5),rgba(129,140,248,.5));
+  background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradShift 8s ease infinite;opacity:.8;will-change:transform}
+.foot{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);padding-top:28px;margin-top:44px;color:var(--faint);font-size:14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot a{color:var(--muted);text-decoration:none;font-weight:700;padding:8px 0;transition:color .25s ease}
+.foot a:hover{color:var(--cyan)}
+.to-top{position:fixed;left:20px;bottom:calc(20px + var(--bottom-pad));z-index:80;width:52px;height:52px;
+  border-radius:50%;border:1px solid var(--line2);background:rgba(9,14,26,.9);color:var(--ink);
+  cursor:pointer;font-size:18px;backdrop-filter:blur(10px);opacity:.92;
+  transition:transform .35s ease,border-color .25s ease,color .25s ease,box-shadow .3s ease}
+.to-top:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(34,211,238,.25)}
+.to-top:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* ===== chatbot ===== */
+.chat-launch{position:fixed;right:20px;bottom:calc(20px + var(--bottom-pad));z-index:90;
+  display:inline-flex;align-items:center;gap:10px;color:#03141b;border:none;border-radius:99px;
+  background:var(--grad);background-size:200% 200%;
+  animation:gradShift 6s ease infinite,chatPulse 3.4s ease-in-out infinite;
+  padding:15px 22px;font-weight:800;font-size:15px;cursor:pointer;min-height:54px;
+  box-shadow:0 16px 42px rgba(34,211,238,.32);transition:box-shadow .3s ease}
+.chat-launch:hover{box-shadow:0 20px 52px rgba(129,140,248,.45)}
+@keyframes chatPulse{0%,100%{box-shadow:0 16px 42px rgba(34,211,238,.32)}50%{box-shadow:0 16px 52px rgba(129,140,248,.5)}}
+.chat-launch .cdot{width:9px;height:9px;border-radius:50%;background:#047857;flex:none}
+.chat-panel{position:fixed;right:20px;bottom:calc(88px + var(--bottom-pad));z-index:91;
+  width:min(402px,calc(100vw - 32px));height:min(582px,calc(100dvh - 126px));
+  display:none;flex-direction:column;background:rgba(8,12,22,.98);border:1px solid var(--line2);
+  border-radius:24px;box-shadow:0 34px 84px rgba(0,0,0,.6);overflow:hidden;backdrop-filter:blur(18px)}
+.chat-panel.open{display:flex;animation:panelIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.chat-head{display:flex;align-items:center;gap:12px;padding:16px 18px;
+  background:linear-gradient(120deg,rgba(34,211,238,.16),rgba(129,140,248,.16));
+  border-bottom:1px solid var(--line)}
+.chat-head .mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:14px;color:#03141b;background:var(--grad)}
+.chat-head b{display:block;font-family:"Sora",sans-serif;font-size:15.5px;line-height:1.25}
+.chat-head span{color:var(--faint);font-size:11.5px;font-weight:600;font-family:"JetBrains Mono",monospace}
+.chat-close{margin-left:auto;background:transparent;border:1px solid var(--line2);border-radius:50%;
+  color:var(--ink);width:40px;height:40px;cursor:pointer;font-size:15px;flex:none;
+  transition:transform .3s ease,border-color .25s ease}
+.chat-close:hover{transform:rotate(90deg);border-color:var(--cyan)}
+.chat-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:12px 15px;font-size:14.5px;line-height:1.62;white-space:pre-line;
+  border-radius:18px;animation:msgIn .4s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.msg.bot{background:rgba(255,255,255,.06);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.user{background:var(--grad);color:#03141b;font-weight:700;align-self:flex-end;border-bottom-right-radius:6px}
+.msg a{font-weight:800}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);
+  max-height:118px;overflow-y:auto}
+.suggest button{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ink);
+  border-radius:99px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:36px;
+  text-align:left;transition:border-color .25s ease,color .25s ease,transform .25s ease}
+.suggest button:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+.chat-form{display:flex;gap:9px;padding:13px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line2);
+  padding:12px 15px;font-size:15px;color:var(--ink);border-radius:99px}
+.chat-form input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
+.chat-send{flex:none;background:var(--grad);border:none;color:#03141b;font-weight:800;
+  padding:0 20px;cursor:pointer;min-height:48px;border-radius:99px}
+.typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s;background:var(--blue)}
+.typing i:nth-child(3){animation-delay:.36s;background:var(--indigo)}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+
+/* ===== companies strip + project links ===== */
+.companies{margin-top:64px}
+.companies-head{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.companies-head b{font-family:"Sora",sans-serif;font-size:clamp(20px,2.6vw,27px);letter-spacing:-.02em}
+.companies-head span{color:var(--faint);font-size:13.5px;font-weight:700}
+.company-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.company-card{display:block;text-decoration:none;color:var(--ink);background:var(--panel);
+  border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;position:relative;overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.company-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+.company-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45);background:var(--panel2)}
+.company-card:hover::before{transform:scaleX(1)}
+.company-top{display:flex;align-items:center;gap:14px}
+.company-mark{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;
+  font-family:"Sora",sans-serif;font-weight:800;font-size:19px;color:#03141b;background:var(--grad)}
+.company-card h3{font-size:20px;margin:0;line-height:1.2}
+.company-card .period{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--cyan);display:block;margin-top:3px}
+.company-card .role{color:var(--muted);font-size:14.5px;font-weight:700;display:block;margin-top:16px;line-height:1.55}
+.company-card .proof{color:var(--faint);font-size:13.5px;display:block;margin-top:7px;line-height:1.6}
+.company-card .go{color:var(--cyan);font-weight:800;font-size:13.5px;display:inline-block;margin-top:16px}
+.featured-badge{color:#03141b;background:var(--grad);border-radius:99px;padding:4px 12px;letter-spacing:.14em}
+.project-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;z-index:1}
+.project-links .btn{padding:12px 22px;min-height:48px;font-size:14px}
+.ask-aria{cursor:pointer}
+.job-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.job-proof span{font-size:12.5px;font-weight:800;color:var(--cyan);border:1px solid rgba(34,211,238,.35);
+  background:rgba(34,211,238,.07);border-radius:99px;padding:6px 13px}
+@media (max-width:820px){.company-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== responsive ===== */
+@media (max-width:1020px){
+  nav.links{display:none}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .dash-wrap{max-width:560px}
+  .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  section{padding-top:78px}
+  .hero{padding-top:124px}
+  .avail-pill{font-size:12.5px;padding:8px 14px}
+  .about-grid,.contact-grid,.case-grid{grid-template-columns:minmax(0,1fr)}
+  .stats,.more-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .focus-grid{grid-template-columns:minmax(0,1fr)}
+  .timeline{padding-left:34px}
+  .job::before{left:-27px}
+  .timeline-line{left:10px}
+  .dash-ring{display:none}
+}
+@media (max-width:560px){
+  .logo>span:last-child>span{display:none}
+  .nav-cta{display:inline-flex;margin-left:auto;padding:10px 16px;font-size:13px}
+  h1{font-size:clamp(54px,16.5vw,74px)}
+  .pipe{gap:5px}
+  .pipe-arrow{width:18px}
+  .pipe-node{padding:12px 4px}
+  .pipe-node b{font-size:11px}
+  .pipe-node span{font-size:9.5px;white-space:normal;line-height:1.35}
+  .dash-head .title{font-size:10px}
+  .scale-badge{font-size:10px;padding:5px 9px}
+  .fb-1{top:-34px;right:4px}
+  .fb-2{left:6px;bottom:-36px}
+  .skill-grid{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .impact{gap:12px}
+  .impact b{font-size:clamp(16px,5.2vw,28px)}
+  .gh-actions,.gh-actions .btn{width:100%}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%}
+  .chat-launch{right:16px;padding:13px 18px}
+  .chat-panel{right:16px;height:min(600px,calc(100dvh - 114px))}
+  .project-ghost{font-size:96px;top:-14px}
+  .dash{padding:20px}
+  .avail-pill>span:last-child{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #preloader{display:none}
+  .cursor-dot,.cursor-ring{display:none}
+  .spark .line-path{stroke-dashoffset:0}
+  .spark .area{opacity:1}
+}
+</style>
+</head>
+<body id="top">
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-mark">AI</div>
+    <div class="pre-bar"><i></i></div>
+    <span>Aria Iqbal · Portfolio</span> <b id="preCount">0%</b>
+  </div>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+<div class="orb orb-c" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="logo" href="#top" aria-label="Aria Iqbal — home">
+      <span class="logo-mark" aria-hidden="true">AI</span>
+      <span><b>Aria Iqbal</b><span>Principal Data Engineer</span></span>
+    </a>
+    <nav class="links" aria-label="Portfolio sections">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#skills" data-nav="skills">Skills</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <a class="btn btn-grad nav-cta magnetic" href="#contact">Send a Message</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===== hero ===== -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="avail-pill" data-hero><span class="dot" aria-hidden="true"></span>
+          Open to remote roles — USA <span>· Principal / Lead level</span></span>
+        <h1 aria-label="Aria Iqbal">
+          <span class="line split" aria-hidden="true">Aria</span>
+          <span class="line split grad-line" aria-hidden="true">Iqbal.</span>
+        </h1>
+        <div class="role-rotator" data-hero>
+          <span class="prompt">&gt;</span><span id="roleText">Principal Data Engineer</span><span class="caret" aria-hidden="true"></span>
+        </div>
+        <p class="lede" data-hero>Principal Data Engineer with <strong>over a decade of experience</strong> designing,
+          building and modernizing <strong>enterprise-scale data platforms</strong> across AWS, Azure and GCP —
+          distributed processing, real-time streaming and modern lakehouse architecture powering analytics and AI at scale.</p>
+        <div class="hero-ctas" data-hero>
+          <a class="btn btn-grad magnetic" href="#contact"><span class="shine"></span>Send a Direct Message →</a>
+          <a class="btn btn-ghost magnetic" href="#projects">View Selected Work ↓</a>
+          <a class="btn btn-ghost magnetic" href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="hero-meta" data-hero>
+          <span><i></i>Grand Rapids, Michigan</span>
+          <span><i></i>Remote — USA</span>
+          <span><i></i>450M+ events / day</span>
+        </div>
+        <div class="scroll-cue" data-hero aria-hidden="true"><span class="track"><i></i></span> Scroll to explore</div>
+      </div>
+
+      <div class="dash-wrap" data-hero>
+        <div class="dash-ring" aria-hidden="true"></div>
+        <div class="dash-glow" aria-hidden="true"></div>
+        <div class="float-badge fb-1" aria-hidden="true"><b>−45% latency</b><span>Trino query optimization</span></div>
+        <div class="float-badge fb-2" aria-hidden="true"><b>2.5 PB</b><span>lakehouse modernized</span></div>
+        <div class="dash" id="dashCard">
+          <div class="dash-head">
+            <span class="win-dot" style="background:#f87171"></span>
+            <span class="win-dot" style="background:#fbbf24"></span>
+            <span class="win-dot" style="background:#34d399"></span>
+            <span class="title">Streaming Lakehouse</span>
+            <span class="scale-badge">450M+ / DAY</span>
+          </div>
+          <div class="pipe" role="img" aria-label="Pipeline: applications, events and databases stream through Kafka and Flink into an Iceberg lakehouse serving analytics and AI.">
+            <div class="pipe-node"><b>Sources</b><span>Apps · CDC · DBs</span></div>
+            <div class="pipe-arrow" aria-hidden="true"></div>
+            <div class="pipe-node"><b>Kafka · Flink</b><span>streaming</span></div>
+            <div class="pipe-arrow d2" aria-hidden="true"></div>
+            <div class="pipe-node"><b>Iceberg</b><span>lakehouse</span></div>
+          </div>
+          <div class="dash-metrics">
+            <div class="metric"><b><span data-count="450">450</span><span class="u">M+</span></b><span>events streamed daily</span></div>
+            <div class="metric"><b>−<span data-count="60">60</span><span class="u">%</span></b><span>production data incidents</span></div>
+          </div>
+          <div class="spark" aria-hidden="true">
+            <div class="spark-head"><span>Daily event volume</span><b>▲ at scale</b></div>
+            <svg viewBox="0 0 320 64" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="rgba(34,211,238,.35)"/>
+                  <stop offset="1" stop-color="rgba(129,140,248,0)"/>
+                </linearGradient>
+                <linearGradient id="sparkStroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#22d3ee"/>
+                  <stop offset="1" stop-color="#818cf8"/>
+                </linearGradient>
+              </defs>
+              <path class="area" fill="url(#sparkFill)" d="M0,52 C40,48 60,38 90,40 C120,42 140,28 175,30 C210,32 230,18 265,16 C290,14 305,10 320,8 L320,64 L0,64 Z"/>
+              <path class="line-path" fill="none" stroke="url(#sparkStroke)" stroke-width="2.5" stroke-linecap="round"
+                d="M0,52 C40,48 60,38 90,40 C120,42 140,28 175,30 C210,32 230,18 265,16 C290,14 305,10 320,8"/>
+              <circle class="end-dot" cx="316" cy="9" r="4" fill="#818cf8"/>
+            </svg>
+          </div>
+          <div class="dash-foot">
+            <span class="chip">data contracts</span><span class="chip">quality</span>
+            <span class="chip">lineage</span><span class="chip">RBAC</span><span class="chip">AI / RAG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Measured results">
+      <div class="stat" data-reveal><b><span data-count="450">450</span><span class="u">M+</span></b><span>events streamed daily</span></div>
+      <div class="stat" data-reveal><b><span data-count="2.5" data-decimals="1">2.5</span><span class="u"> PB</span></b><span>lakehouse modernized</span></div>
+      <div class="stat" data-reveal><b>−<span data-count="45">45</span><span class="u">%</span></b><span>analytical query latency</span></div>
+      <div class="stat" data-reveal><b><span data-count="10">10</span><span class="u">+ yrs</span></b><span>enterprise data platforms</span></div>
+    </div>
+
+    <div class="companies" aria-label="Companies Aria Iqbal has worked at">
+      <div class="companies-head" data-reveal>
+        <b>Companies I&rsquo;ve worked at</b>
+        <span>2016 — Present · three enterprise data teams</span>
+      </div>
+      <div class="company-grid">
+        <a class="company-card" href="#job-truetech" data-reveal>
+          <span class="company-top"><span class="company-mark" aria-hidden="true">T</span>
+            <span><h3>Truetech</h3><span class="period">Jan 2024 — Present</span></span></span>
+          <span class="role">Lead Data Architect &amp; Principal Engineer</span>
+          <span class="proof">Iceberg lakehouse, 450M+ events/day streaming, production RAG — 12 engineers mentored.</span>
+          <span class="go">See my work there ↓</span></a>
+        <a class="company-card" href="#job-starschema" data-reveal>
+          <span class="company-top"><span class="company-mark" aria-hidden="true">S</span>
+            <span><h3>Starschema</h3><span class="period">Mar 2021 — Dec 2023</span></span></span>
+          <span class="role">Senior Data Engineer &amp; Architect</span>
+          <span class="proof">Azure &amp; GCP pipelines, dbt models and near-real-time ingestion for enterprise analytics.</span>
+          <span class="go">See my work there ↓</span></a>
+        <a class="company-card" href="#job-solace" data-reveal>
+          <span class="company-top"><span class="company-mark" aria-hidden="true">S</span>
+            <span><h3>Solace</h3><span class="period">Jan 2016 — Feb 2021</span></span></span>
+          <span class="role">Data Architect</span>
+          <span class="proof">Data Vault &amp; dimensional warehouses; transactional throughput up 30%.</span>
+          <span class="go">See my work there ↓</span></a>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span>Apache Kafka</span><span>Apache Iceberg</span><span>Databricks</span><span>Snowflake</span>
+        <span>Apache Flink</span><span>dbt</span><span>Apache Spark</span><span>Trino</span>
+        <span>AWS</span><span>Azure</span><span>GCP</span><span>Airflow</span><span>Kubernetes</span><span>Terraform</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== about ===== -->
+  <section id="about"><div class="wrap">
+    <span class="sec-tag" data-reveal data-scramble>01 · About</span>
+    <h2 data-reveal>Architecture ownership, <span class="grad-text">hands-on engineering.</span></h2>
+    <div class="about-grid">
+      <div class="about-copy" data-reveal>
+        <p>I'm a Principal Data Engineer and Enterprise Data Architect with <strong>over a decade of experience</strong>
+          designing, building and modernizing enterprise-scale data platforms across <strong>AWS, Azure and GCP</strong>.</p>
+        <p>My work spans distributed data processing, cloud-native architecture, real-time streaming and modern
+          lakehouse platforms — improving scalability, operational reliability, data governance and infrastructure
+          efficiency while enabling <strong>enterprise analytics and AI applications</strong>.</p>
+        <p>I combine hands-on engineering with architectural ownership, technical leadership and cross-functional
+          collaboration to deliver secure, scalable, business-aligned data solutions — from a
+          <strong>2.5 PB lakehouse modernization</strong> to streaming systems handling
+          <strong>450M+ events a day</strong> and production RAG infrastructure for generative AI.</p>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-card" data-reveal data-tilt><span class="n">/01</span>
+          <b>Lakehouse &amp; Platform Architecture</b>
+          <span>Iceberg, Databricks, Snowflake, medallion &amp; data mesh design at petabyte scale.</span></div>
+        <div class="focus-card" data-reveal data-tilt><span class="n">/02</span>
+          <b>Real-Time Streaming</b>
+          <span>Kafka, Flink and CDC pipelines for low-latency, event-driven systems.</span></div>
+        <div class="focus-card" data-reveal data-tilt><span class="n">/03</span>
+          <b>AI &amp; ML Data Infrastructure</b>
+          <span>RAG pipelines, vector search, embedding workflows and feature stores.</span></div>
+        <div class="focus-card" data-reveal data-tilt><span class="n">/04</span>
+          <b>Governance &amp; Reliability</b>
+          <span>Data contracts, quality, lineage and RBAC — HIPAA, GDPR and SOC 2 aware.</span></div>
+      </div>
+    </div>
+    <div class="more-stats" aria-label="More measured outcomes">
+      <div class="stat" data-reveal><b>−<span data-count="60">60</span><span class="u">%</span></b><span>production data incidents</span></div>
+      <div class="stat" data-reveal><b>−<span data-count="35">35</span><span class="u">%</span></b><span>cloud infrastructure cost</span></div>
+      <div class="stat" data-reveal><b>+<span data-count="30">30</span><span class="u">%</span></b><span>transactional throughput</span></div>
+      <div class="stat" data-reveal><b><span data-count="12">12</span></b><span>data engineers mentored</span></div>
+    </div>
+  </div></section>
+
+  <!-- ===== experience ===== -->
+  <section id="experience"><div class="wrap">
+    <span class="sec-tag" data-reveal data-scramble>02 · Experience</span>
+    <h2 data-reveal>A decade of platforms <span class="grad-text">that scale.</span></h2>
+    <p class="sec-sub" data-reveal>Three chapters, one thread: enterprise data platforms that stay fast, governed
+      and reliable as volume grows. Open each role for the measured impact.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-line" aria-hidden="true"><div class="timeline-fill" id="timelineFill"></div></div>
+
+      <article class="job" id="job-truetech" data-reveal>
+        <div class="job-top"><span class="job-when">Jan 2024 — Present</span><span class="job-co">Truetech</span></div>
+        <h3>Lead Data Architect &amp; Principal Engineer · <span class="co">Truetech</span></h3>
+        <p class="summary">I lead architecture, development and modernization of enterprise data platforms supporting
+          scalable analytics, operational reporting and AI-enabled applications.</p>
+        <div class="job-proof"><span>2.5 PB lakehouse</span><span>450M+ events / day</span><span>−60% incidents</span><span>−35% cloud cost</span></div>
+        <div class="tags"><span class="chip">Apache Iceberg</span><span class="chip">S3</span><span class="chip">Trino</span><span class="chip">Kafka</span><span class="chip">Flink</span><span class="chip">CDC</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span></div>
+        <details open>
+          <summary><span class="pm" aria-hidden="true">+</span> Impact &amp; responsibilities</summary>
+          <ul>
+            <li>Modernized legacy Hadoop/Hive into an <strong>Apache Iceberg lakehouse on Amazon S3</strong>, cutting analytical query latency by <strong>45%</strong> through Trino optimization.</li>
+            <li>Design and operate high-throughput streaming with <strong>Kafka, Flink and CDC</strong> — more than <strong>450 million events daily</strong>.</li>
+            <li>Build production data infrastructure for ML and generative AI: feature engineering, embedding pipelines, vector search and RAG.</li>
+            <li>Established data quality controls, schema validation and data contracts, reducing downstream production incidents by <strong>60%</strong>.</li>
+            <li>Reduced cloud infrastructure costs by <strong>35%</strong> through workload optimization, right-sizing and resource governance.</li>
+            <li>Standardized provisioning with Terraform, Kubernetes, Helm and CI/CD; mentor <strong>12 data engineers</strong> and lead architecture reviews.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="job" id="job-starschema" data-reveal>
+        <div class="job-top"><span class="job-when">Mar 2021 — Dec 2023</span><span class="job-co">Starschema</span></div>
+        <h3>Senior Data Engineer &amp; Architect · <span class="co">Starschema</span></h3>
+        <p class="summary">I designed and delivered scalable cloud data solutions for enterprise analytics, BI and
+          data-driven decision-making.</p>
+        <div class="job-proof"><span>Multi-cloud pipelines</span><span>Near-real-time ingestion</span><span>Governed BI models</span></div>
+        <div class="tags"><span class="chip">Azure Data Factory</span><span class="chip">Airflow</span><span class="chip">Fivetran</span><span class="chip">Airbyte</span><span class="chip">PySpark</span><span class="chip">dbt</span><span class="chip">Pub/Sub</span><span class="chip">Dataflow</span></div>
+        <details>
+          <summary><span class="pm" aria-hidden="true">+</span> Impact &amp; responsibilities</summary>
+          <ul>
+            <li>Built ETL/ELT pipelines with <strong>Azure Data Factory, Airflow, Fivetran and Airbyte</strong> across distributed enterprise sources.</li>
+            <li>Engineered transformation workflows in Python, PySpark, Scala, SQL and dbt for governed, business-ready datasets.</li>
+            <li>Modernized relational environments on Amazon Aurora and Azure SQL Managed Instance — indexing, query optimization, read replicas.</li>
+            <li>Implemented near-real-time ingestion with Google Pub/Sub, Dataflow and Cloud Composer.</li>
+            <li>Designed reusable data models powering Tableau, Looker, Power BI and downstream ML; improved deployment reliability with Docker, Jenkins and GitHub Actions CI/CD.</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="job" id="job-solace" data-reveal>
+        <div class="job-top"><span class="job-when">Jan 2016 — Feb 2021</span><span class="job-co">Solace</span></div>
+        <h3>Data Architect · <span class="co">Solace</span></h3>
+        <p class="summary">I designed enterprise data warehouses using dimensional modeling, star/snowflake schemas and
+          Data Vault methodologies.</p>
+        <div class="job-proof"><span>+30% throughput</span><span>Data Vault warehouses</span><span>Lineage &amp; governance</span></div>
+        <div class="tags"><span class="chip">Data Vault</span><span class="chip">Dimensional Modeling</span><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Grafana</span></div>
+        <details>
+          <summary><span class="pm" aria-hidden="true">+</span> Impact &amp; responsibilities</summary>
+          <ul>
+            <li>Built automated integration pipelines in Python, SQL and Bash across multiple enterprise systems.</li>
+            <li>Optimized PostgreSQL and MySQL through query tuning, indexing and schema improvements — transactional throughput up <strong>30%</strong>.</li>
+            <li>Modernized legacy Java/SQL workflows into maintainable Python-based distributed pipelines.</li>
+            <li>Implemented Grafana monitoring for performance, data freshness and SLAs; established lineage, access controls and governance.</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- ===== projects ===== -->
+  <section id="projects"><div class="wrap">
+    <span class="sec-tag" data-reveal data-scramble>03 · Selected Projects</span>
+    <h2 data-reveal>Selected work, <span class="grad-text">measured impact.</span></h2>
+    <p class="sec-sub" data-reveal>My hardest, proudest work — three flagship platforms, each presented as a case study with its GitHub repository: the challenge,
+      the architecture I led, and the business outcome it delivered.</p>
+
+    <div class="project-grid">
+      <article class="project" id="project-lakehouse" data-reveal data-glow><div class="project-inner">
+        <span class="project-ghost" aria-hidden="true">01</span>
+        <div class="case-top"><span class="cat">01 / Lakehouse</span><span class="featured-badge">Featured project</span>
+          <span class="stack">Apache Iceberg · AWS S3 · ADLS Gen2 · Trino · Databricks · dbt</span></div>
+        <h3>Enterprise Multi-Cloud Lakehouse Modernization</h3>
+        <div class="case-grid">
+          <div><h4>Challenge</h4>
+            <p>A legacy Hadoop/Hive estate could no longer support petabyte-scale analytics — slow queries,
+              rigid schemas and rising operational cost.</p></div>
+          <div><h4>Architecture</h4>
+            <p>I led the migration to a cloud-native Apache Iceberg lakehouse with reusable ingestion frameworks,
+              governed medallion data models, automated compaction and Trino distributed query optimization
+              across AWS and Azure storage.</p></div>
+        </div>
+        <div class="impact">
+          <div><b>2.5<span class="u"> PB</span></b><span>data migrated</span></div>
+          <div><b>−45<span class="u">%</span></b><span>query latency</span></div>
+          <div><b>Multi<span class="u">-cloud</span></b><span>AWS · Azure</span></div>
+        </div>
+        <div class="project-links">
+          <a class="btn btn-grad magnetic" href="https://github.com/ARIAIQBAL/enterprise-lakehouse-modernization" target="_blank" rel="noopener"><span class="shine"></span>View this project on GitHub ↗</a>
+          <button class="btn btn-ghost magnetic ask-aria" type="button" data-question="What did you build in the lakehouse modernization project?">Ask Aria about this project</button>
+        </div>
+      </div></article>
+
+      <article class="project" id="project-streaming" data-reveal data-glow><div class="project-inner">
+        <span class="project-ghost" aria-hidden="true">02</span>
+        <div class="case-top"><span class="cat">02 / Streaming</span><span class="featured-badge">Featured project</span>
+          <span class="stack">Apache Kafka · Apache Flink · CDC · ClickHouse · Redis</span></div>
+        <h3>Real-Time Streaming &amp; Event-Driven Data Platform</h3>
+        <div class="case-grid">
+          <div><h4>Challenge</h4>
+            <p>Operational stakeholders needed fresh, trustworthy data in seconds — batch pipelines delivered it
+              hours late, with no replay or failure recovery.</p></div>
+          <div><h4>Architecture</h4>
+            <p>I architected a distributed streaming platform on Kafka and Flink with CDC ingestion, schema
+              validation, event replay, dead-letter processing and SLA monitoring, serving low-latency analytics
+              through ClickHouse and Redis.</p></div>
+        </div>
+        <div class="impact">
+          <div><b>450<span class="u">M+</span></b><span>events / day</span></div>
+          <div><b>Real<span class="u">-time</span></b><span>CDC ingestion</span></div>
+          <div><b>−60<span class="u">%</span></b><span>data incidents</span></div>
+        </div>
+        <div class="project-links">
+          <a class="btn btn-grad magnetic" href="https://github.com/ARIAIQBAL/real-time-event-platform" target="_blank" rel="noopener"><span class="shine"></span>View this project on GitHub ↗</a>
+          <button class="btn btn-ghost magnetic ask-aria" type="button" data-question="What did you build in the real-time streaming project?">Ask Aria about this project</button>
+        </div>
+      </div></article>
+
+      <article class="project" id="project-rag" data-reveal data-glow><div class="project-inner">
+        <span class="project-ghost" aria-hidden="true">03</span>
+        <div class="case-top"><span class="cat">03 / AI Infrastructure</span><span class="featured-badge">Featured project</span>
+          <span class="stack">Python · Pub/Sub · Dataflow · Pinecone · Neo4j</span></div>
+        <h3>Production AI &amp; RAG Data Infrastructure</h3>
+        <div class="case-grid">
+          <div><h4>Challenge</h4>
+            <p>Enterprise generative AI needed governed, always-fresh knowledge — stale, untracked document
+              indexes undermined answer quality and trust.</p></div>
+          <div><h4>Architecture</h4>
+            <p>I built production document-processing, embedding and vector-indexing pipelines combining Pinecone
+              vector search with a Neo4j knowledge graph, full metadata lineage and incremental index refresh.</p></div>
+        </div>
+        <div class="impact">
+          <div><b>Production</b><span>RAG platform</span></div>
+          <div><b>Governed</b><span>lineage &amp; RBAC</span></div>
+          <div><b>Always<span class="u"> fresh</span></b><span>incremental refresh</span></div>
+        </div>
+        <div class="project-links">
+          <a class="btn btn-grad magnetic" href="https://github.com/ARIAIQBAL/production-rag-data-infrastructure" target="_blank" rel="noopener"><span class="shine"></span>View this project on GitHub ↗</a>
+          <button class="btn btn-ghost magnetic ask-aria" type="button" data-question="What did you build in the production RAG project?">Ask Aria about this project</button>
+        </div>
+      </div></article>
+    </div>
+
+    <div class="github-row" data-reveal>
+      <div class="gh-id">
+        <div class="gh-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </div>
+        <div>
+          <b><a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">github.com/ARIAIQBAL</a></b>
+          <span class="gh-bio">Principal Data Engineer | Enterprise Data Architect | Lakehouse, Streaming, Cloud &amp; AI Data Infrastructure</span>
+        </div>
+      </div>
+      <div class="gh-actions">
+        <a class="btn btn-grad magnetic" href="https://github.com/ARIAIQBAL?tab=repositories" target="_blank" rel="noopener"><span class="shine"></span>View GitHub Projects</a>
+        <a class="btn btn-ghost magnetic" href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">GitHub Profile</a>
+        <button class="btn btn-ghost magnetic ask-aria" type="button" data-question="Show me your projects with GitHub links">Ask Aria about my work</button>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- ===== skills ===== -->
+  <section id="skills"><div class="wrap">
+    <span class="sec-tag" data-reveal data-scramble>04 · Skills</span>
+    <h2 data-reveal>The full data stack, <span class="grad-text">end to end.</span></h2>
+    <p class="sec-sub" data-reveal>Search the index — type a tool or platform to see where it sits in my stack.</p>
+
+    <div class="skill-tools" data-reveal>
+      <label for="skillSearch">Search skills</label>
+      <div class="skill-search-wrap">
+        <input id="skillSearch" type="search" placeholder="Try: Kafka, Iceberg, dbt, Azure…" autocomplete="off">
+      </div>
+      <span class="skill-count" id="skillCount" aria-live="polite"></span>
+    </div>
+
+    <div class="skill-grid" id="skillList">
+      <div class="skill-card" data-reveal><h3><span class="n">/01</span>Languages</h3>
+        <div class="skill-pills"><span>Python</span><span>SQL</span><span>PySpark</span><span>Scala</span><span>Java</span><span>Bash</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/02</span>Platforms &amp; Architecture</h3>
+        <div class="skill-pills"><span>Databricks</span><span>Snowflake</span><span>Apache Spark</span><span>Apache Iceberg</span><span>Trino</span><span>Lakehouse</span><span>Data Mesh</span><span>Data Vault 2.0</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/03</span>Engineering &amp; Orchestration</h3>
+        <div class="skill-pills"><span>Apache Airflow</span><span>dbt</span><span>Azure Data Factory</span><span>Fivetran</span><span>Airbyte</span><span>ETL / ELT</span><span>CDC</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/04</span>Real-Time Processing</h3>
+        <div class="skill-pills"><span>Apache Kafka</span><span>Apache Flink</span><span>AWS Kinesis</span><span>Google Pub/Sub</span><span>Dataflow</span><span>Event-Driven Architecture</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/05</span>Cloud Platforms</h3>
+        <div class="skill-pills"><span>AWS</span><span>Azure</span><span>GCP</span><span>S3 · Glue · Redshift · EMR</span><span>Synapse · ADLS Gen2 · Cosmos DB</span><span>BigQuery · Bigtable</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/06</span>Databases &amp; Storage</h3>
+        <div class="skill-pills"><span>PostgreSQL</span><span>MySQL</span><span>ClickHouse</span><span>Redis</span><span>MongoDB</span><span>Cassandra</span><span>DynamoDB</span><span>Neo4j</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/07</span>DevOps &amp; Infrastructure</h3>
+        <div class="skill-pills"><span>Terraform</span><span>Kubernetes</span><span>Docker</span><span>Helm</span><span>GitHub Actions</span><span>Jenkins</span><span>CI/CD</span><span>IaC</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/08</span>AI &amp; ML Data Engineering</h3>
+        <div class="skill-pills"><span>RAG</span><span>Vector Search</span><span>Pinecone</span><span>pgvector</span><span>Embedding Pipelines</span><span>Feature Stores</span><span>MLOps</span></div></div>
+      <div class="skill-card" data-reveal><h3><span class="n">/09</span>Governance &amp; Observability</h3>
+        <div class="skill-pills"><span>Data Contracts</span><span>Data Quality</span><span>Great Expectations</span><span>Lineage</span><span>RBAC</span><span>Grafana · Datadog</span><span>HIPAA · GDPR · SOC 2</span></div></div>
+    </div>
+    <p class="skill-empty" id="skillEmpty">No match in the index — try another tool, or ask me in the chat below.</p>
+
+    <div class="edu" data-reveal>
+      <span class="lbl">Education</span>
+      <b>Bachelor's Degree in Computer Science</b>
+      <span>University of Engineering and Technology (UET)</span>
+    </div>
+  </div></section>
+
+  <!-- ===== contact ===== -->
+  <section id="contact"><div class="wrap">
+    <span class="sec-tag" data-reveal data-scramble>05 · Contact</span>
+    <h2 data-reveal>Send me a <span class="grad-text">direct message.</span></h2>
+    <p class="sec-sub" data-reveal>This form is the fastest way to reach me. Tell me about the role, the company
+      and the platform — your message is addressed to <strong style="color:var(--ink)">ariaiqbal12@gmail.com</strong>
+      and lands directly in my inbox.</p>
+
+    <div class="steps">
+      <div class="step" data-reveal><div class="n">1</div><b>Write your message</b>
+        <span>Add your name, email, company and the role or project you have in mind.</span></div>
+      <div class="step" data-reveal><div class="n">2</div><b>Press send in your email app</b>
+        <span>Submitting opens your email app with the message prefilled to me — just press send.</span></div>
+      <div class="step" data-reveal><div class="n">3</div><b>I reply to your email</b>
+        <span>Your message arrives in my inbox and I reply to the email address you provide.</span></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-side" data-reveal>
+        <h3>Direct contact</h3>
+        <p>I'm open to remote roles across the USA — Principal / Lead Data Engineering and Data Architecture,
+          platform modernization, or streaming &amp; AI infrastructure work.</p>
+        <div class="crow"><div><small>Email</small>
+          <a href="mailto:ariaiqbal12@gmail.com">ariaiqbal12@gmail.com</a></div>
+          <button class="copy-btn" type="button" id="copyEmail">Copy</button></div>
+        <div class="crow"><div><small>Location</small><b>Grand Rapids, Michigan</b></div></div>
+        <div class="crow"><div><small>Availability</small><b>Open to remote roles — USA</b></div></div>
+        <div class="crow"><div><small>GitHub</small>
+          <a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">github.com/ARIAIQBAL ↗</a></div></div>
+      </div>
+
+      <form class="dm" id="dmForm" novalidate data-reveal>
+        <div class="dm-inner">
+          <span class="form-tag">Direct Message</span>
+          <h3>Write to me directly</h3>
+          <p class="form-intro">Your message is addressed to ariaiqbal12@gmail.com. Include the role, company,
+            location and what success looks like — the more detail, the better my reply.</p>
+          <div class="fgrid">
+            <div class="field"><label for="dmName">Your name <span class="req">*</span></label>
+              <input id="dmName" name="name" type="text" autocomplete="name" required placeholder="Jane Smith"></div>
+            <div class="field"><label for="dmEmail">Your email <span class="req">*</span></label>
+              <input id="dmEmail" name="email" type="email" autocomplete="email" required placeholder="jane@company.com"></div>
+            <div class="field"><label for="dmCompany">Company</label>
+              <input id="dmCompany" name="company" type="text" autocomplete="organization" placeholder="Company name"></div>
+            <div class="field"><label for="dmRole">Role / opportunity</label>
+              <input id="dmRole" name="role" type="text" placeholder="Principal Data Engineer — Remote"></div>
+            <div class="field full"><label for="dmTopic">Topic</label>
+              <select id="dmTopic" name="topic">
+                <option>Role opportunity</option>
+                <option>Project / consulting</option>
+                <option>Platform modernization</option>
+                <option>Streaming &amp; AI infrastructure</option>
+                <option>General question</option>
+                <option>Other</option>
+              </select></div>
+            <div class="field full"><label for="dmMsg">Your message <span class="req">*</span></label>
+              <textarea id="dmMsg" name="message" required placeholder="Hi Aria, we're hiring for…"></textarea></div>
+          </div>
+          <button class="btn btn-grad" type="submit"><span class="shine"></span>Send Direct Message via Email →</button>
+          <p class="form-note" id="dmNote"><strong>What happens next:</strong> your email app opens with this
+            message prefilled to ariaiqbal12@gmail.com — press send and it arrives in my inbox;
+            I reply to your email address.</p>
+        </div>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-giant" aria-hidden="true">Aria Iqbal</p>
+    <div class="foot">
+      <span>© <span id="year">2026</span> Aria Iqbal · Principal Data Engineer | Enterprise Data Architect · Grand Rapids, MI</span>
+      <nav aria-label="Footer">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">GitHub</a>
+        <a href="#contact">Direct Message</a>
+        <a href="mailto:ariaiqbal12@gmail.com">ariaiqbal12@gmail.com</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<!-- ===== chatbot ===== -->
+<button class="chat-launch" id="chatLaunch" type="button" aria-haspopup="dialog" aria-expanded="false">
+  <span class="cdot" aria-hidden="true"></span> Chat with Aria Iqbal
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Chat with Aria Iqbal">
+  <div class="chat-head">
+    <div class="mark" aria-hidden="true">AI</div>
+    <div><b>Aria Iqbal</b><span>principal data engineer · ask about my work</span></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="suggest" id="chatSuggest"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask Aria about companies, projects, stack…" autocomplete="off" aria-label="Your question">
+    <button class="chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ===== preloader: quick counter, then lift ===== */
+  var pre = document.getElementById("preloader");
+  var preCount = document.getElementById("preCount");
+  function hidePre(){ if (pre) pre.classList.add("done"); }
+  if (reduced) { hidePre(); }
+  else {
+    var pStart = null;
+    (function preTick(ts){
+      if (!pStart) pStart = ts;
+      var p = Math.min((ts - pStart) / 780, 1);
+      if (preCount) preCount.textContent = Math.round(p * 100) + "%";
+      if (p < 1) requestAnimationFrame(preTick);
+      else setTimeout(hidePre, 90);
+    })(performance.now());
+    setTimeout(hidePre, 1600);
+  }
+
+  /* ===== seamless marquee ===== */
+  var track = document.getElementById("marqueeTrack");
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* ===== split hero letters ===== */
+  document.querySelectorAll(".split").forEach(function(el){
+    var text = el.textContent;
+    el.textContent = "";
+    text.split("").forEach(function(ch){
+      var s = document.createElement("span");
+      s.className = "ch";
+      s.textContent = ch === " " ? " " : ch;
+      el.appendChild(s);
+    });
+  });
+
+  /* ===== GSAP animation system (content visible without it) ===== */
+  if (!reduced && window.gsap) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    var heroTl = gsap.timeline({delay:.72, defaults:{ease:"power3.out"}});
+    heroTl.from("header.nav", {y:-64, opacity:0, duration:.7})
+      .from("[data-hero]", {y:40, opacity:0, duration:.85, stagger:.11}, "-=.4")
+      .from("h1 .ch", {yPercent:118, rotateX:-65, opacity:0, duration:.9, stagger:.042,
+        ease:"back.out(1.55)"}, "-=.72")
+      .from(".dash", {y:56, opacity:0, rotateY:-8, duration:1}, "-=.78")
+      .from(".float-badge", {scale:.6, opacity:0, duration:.65, stagger:.15, ease:"back.out(2.2)"}, "-=.5");
+
+    /* parallax background + footer */
+    gsap.to(".orb-a", {y:230, ease:"none", scrollTrigger:{trigger:document.body, start:"top top", end:"bottom bottom", scrub:1.4}});
+    gsap.to(".orb-b", {y:-270, ease:"none", scrollTrigger:{trigger:document.body, start:"top top", end:"bottom bottom", scrub:1.4}});
+    gsap.fromTo(".foot-giant", {xPercent:2.5}, {xPercent:-2.5, ease:"none",
+      scrollTrigger:{trigger:"footer", start:"top bottom", end:"bottom bottom", scrub:1}});
+
+    /* project ghost numbers drift */
+    gsap.utils.toArray(".project-ghost").forEach(function(el){
+      gsap.fromTo(el, {y:-16}, {y:26, ease:"none",
+        scrollTrigger:{trigger:el.closest(".project"), start:"top bottom", end:"bottom top", scrub:1}});
+    });
+
+    /* scroll reveals: hide only what starts below the fold */
+    gsap.utils.toArray("[data-reveal]").forEach(function(el, i){
+      if (el.getBoundingClientRect().top > window.innerHeight * .94) {
+        gsap.set(el, {y:50, opacity:0, scale:.986});
+        ScrollTrigger.create({
+          trigger:el, start:"top 90%", once:true,
+          onEnter:function(){
+            gsap.to(el, {y:0, opacity:1, scale:1, duration:.95,
+              delay:(i % 4) * .07, ease:"power3.out", overwrite:true,
+              onComplete:function(){ gsap.set(el, {clearProps:"transform,opacity"}); }});
+          }
+        });
+      }
+    });
+
+    /* experience timeline draws as you scroll */
+    gsap.to("#timelineFill", {scaleY:1, ease:"none",
+      scrollTrigger:{trigger:"#timeline", start:"top 74%", end:"bottom 55%", scrub:.6}});
+  } else {
+    var fill = document.getElementById("timelineFill");
+    if (fill) fill.style.transform = "scaleY(1)";
+  }
+
+  /* ===== particle data-network background ===== */
+  var canvas = document.getElementById("bgCanvas");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d");
+    var W, H, nodes = [], mouse = {x:-9999, y:-9999};
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      var count = Math.min(78, Math.floor(W * H / 21000));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-.5)*.36, vy:(Math.random()-.5)*.36,
+          r:Math.random()*1.6+.7, hue:Math.random()});
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; }, {passive:true});
+    (function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > W) n.vx *= -1;
+        if (n.y < 0 || n.y > H) n.vy *= -1;
+        var dxm = n.x - mouse.x, dym = n.y - mouse.y, dm = Math.sqrt(dxm*dxm + dym*dym);
+        if (dm < 150 && dm > 0) { n.x += dxm/dm*.65; n.y += dym/dm*.65; }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+        ctx.fillStyle = n.hue > .5 ? "rgba(34,211,238,.7)" : "rgba(129,140,248,.7)";
+        ctx.fill();
+        for (var j = i + 1; j < nodes.length; j++) {
+          var m = nodes[j], dx = n.x - m.x, dy = n.y - m.y, d = dx*dx + dy*dy;
+          if (d < 14400) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = "rgba(103,160,220," + (0.15 * (1 - d/14400)) + ")";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* ===== custom cursor ===== */
+  var dot = document.getElementById("cursorDot"), ring = document.getElementById("cursorRing");
+  if (finePointer && !reduced && dot && ring) {
+    var cx = -100, cy = -100, rx = -100, ry = -100;
+    window.addEventListener("pointermove", function(e){ cx = e.clientX; cy = e.clientY; }, {passive:true});
+    (function cursorLoop(){
+      rx += (cx - rx) * .16; ry += (cy - ry) * .16;
+      dot.style.transform = "translate(" + (cx-3) + "px," + (cy-3) + "px)";
+      var half = ring.classList.contains("grow") ? 28 : 17;
+      ring.style.transform = "translate(" + (rx-half) + "px," + (ry-half) + "px)";
+      requestAnimationFrame(cursorLoop);
+    })();
+    document.addEventListener("pointerover", function(e){
+      if (e.target.closest && e.target.closest("a,button,summary,.skill-pills span,.chip,input,select,textarea")) {
+        ring.classList.add("grow");
+      }
+    });
+    document.addEventListener("pointerout", function(e){
+      if (e.target.closest && e.target.closest("a,button,summary,.skill-pills span,.chip,input,select,textarea")) {
+        ring.classList.remove("grow");
+      }
+    });
+  } else {
+    if (dot) dot.style.display = "none";
+    if (ring) ring.style.display = "none";
+  }
+
+  /* ===== typing role rotator ===== */
+  var roles = ["Principal Data Engineer", "Enterprise Data Architect",
+               "Lakehouse & Streaming Specialist", "AI Data Infrastructure Lead"];
+  var roleEl = document.getElementById("roleText");
+  if (roleEl && !reduced) {
+    var ri = 0, ci = roles[0].length, deleting = false;
+    setTimeout(function typeLoop(){
+      var word = roles[ri];
+      if (!deleting) {
+        ci++;
+        if (ci >= word.length) { ci = word.length; deleting = true;
+          roleEl.textContent = word; setTimeout(typeLoop, 2100); return; }
+      } else {
+        ci--;
+        if (ci <= 0) { ci = 0; deleting = false; ri = (ri + 1) % roles.length; }
+      }
+      roleEl.textContent = roles[ri].slice(0, ci);
+      setTimeout(typeLoop, deleting ? 32 : 66);
+    }, 2300);
+  }
+
+  /* ===== section tag scramble ===== */
+  if (!reduced && "IntersectionObserver" in window) {
+    var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·";
+    var scrambleObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        scrambleObs.unobserve(entry.target);
+        var el = entry.target, finalText = el.textContent, frame = 0;
+        var iv = setInterval(function(){
+          frame++;
+          var out = "";
+          for (var i = 0; i < finalText.length; i++) {
+            out += i < frame * 1.6 ? finalText[i]
+              : (finalText[i] === " " ? " " : glyphs[Math.floor(Math.random() * glyphs.length)]);
+          }
+          el.textContent = out;
+          if (frame * 1.6 >= finalText.length) { el.textContent = finalText; clearInterval(iv); }
+        }, 34);
+      });
+    }, {threshold:.6});
+    document.querySelectorAll("[data-scramble]").forEach(function(el){ scrambleObs.observe(el); });
+  }
+
+  /* ===== nav, progress, back-to-top ===== */
+  var nav = document.getElementById("siteNav");
+  var bar = document.getElementById("progress");
+  var toTop = document.getElementById("toTop");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+    nav.classList.toggle("scrolled", h.scrollTop > 30);
+    toTop.classList.toggle("show", h.scrollTop > 700);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener("click", function(){
+    window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+  });
+
+  var navLinks = {};
+  document.querySelectorAll("[data-nav]").forEach(function(a){ navLinks[a.getAttribute("data-nav")] = a; });
+  if ("IntersectionObserver" in window) {
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.remove("active"); });
+          if (navLinks[e.target.id]) navLinks[e.target.id].classList.add("active");
+        }
+      });
+    }, {rootMargin:"-30% 0px -55% 0px"});
+    ["about","experience","projects","skills","contact"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) navObs.observe(el);
+    });
+  }
+
+  /* ===== animated counters ===== */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    if (reduced || isNaN(target)) { el.textContent = target.toFixed(dec); return; }
+    var start = null, dur = 1500;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = (target * eased).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window) {
+    var cObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { animateCount(e.target); cObs.unobserve(e.target); }
+      });
+    }, {threshold:.4});
+    document.querySelectorAll("[data-count]").forEach(function(el){ cObs.observe(el); });
+  }
+
+  /* ===== magnetic buttons ===== */
+  if (finePointer && !reduced) {
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var rect = el.getBoundingClientRect();
+        var x = e.clientX - rect.left - rect.width/2;
+        var y = e.clientY - rect.top - rect.height/2;
+        el.style.transform = "translate(" + x*.2 + "px," + y*.3 + "px)";
+      });
+      el.addEventListener("pointerleave", function(){
+        el.style.transition = "transform .45s cubic-bezier(.2,.9,.3,1.4)";
+        el.style.transform = "";
+        setTimeout(function(){ el.style.transition = ""; }, 460);
+      });
+    });
+  }
+
+  /* ===== 3D tilt + spotlight glow ===== */
+  if (finePointer && !reduced) {
+    document.querySelectorAll("[data-tilt], #dashCard").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var rect = el.getBoundingClientRect();
+        var px = (e.clientX - rect.left) / rect.width;
+        var py = (e.clientY - rect.top) / rect.height;
+        el.style.setProperty("--mx", (px*100) + "%");
+        el.style.setProperty("--my", (py*100) + "%");
+        el.style.transform = "rotateY(" + ((px-.5)*9) + "deg) rotateX(" + ((.5-py)*9) + "deg)";
+      });
+      el.addEventListener("pointerleave", function(){
+        el.style.transition = "transform .6s cubic-bezier(.2,.9,.3,1.2)";
+        el.style.transform = "";
+        setTimeout(function(){ el.style.transition = ""; }, 620);
+      });
+    });
+    document.querySelectorAll("[data-glow]").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var rect = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((e.clientX-rect.left)/rect.width*100) + "%");
+        el.style.setProperty("--my", ((e.clientY-rect.top)/rect.height*100) + "%");
+      });
+    });
+  }
+
+  /* ===== copy email ===== */
+  var copyBtn = document.getElementById("copyEmail");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var original = copyBtn.textContent;
+    function done(){ copyBtn.textContent = "Copied ✓";
+      setTimeout(function(){ copyBtn.textContent = original; }, 1800); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = "ariaiqbal12@gmail.com";
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) { copyBtn.textContent = "ariaiqbal12@gmail.com"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("ariaiqbal12@gmail.com").then(done).catch(fallback);
+    } else fallback();
+  });
+
+  /* ===== skills search ===== */
+  var search = document.getElementById("skillSearch");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".skill-card"));
+  var countEl = document.getElementById("skillCount");
+  var emptyEl = document.getElementById("skillEmpty");
+  cards.forEach(function(card){
+    card.querySelectorAll(".skill-pills span").forEach(function(s){
+      s.setAttribute("data-plain", s.textContent);
+    });
+  });
+  function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function filterSkills(){
+    var q = search.value.trim().toLowerCase();
+    var visible = 0, matches = 0;
+    cards.forEach(function(card){
+      var cardMatch = !q;
+      card.querySelectorAll(".skill-pills span").forEach(function(s){
+        var plain = s.getAttribute("data-plain");
+        if (q && plain.toLowerCase().indexOf(q) !== -1) {
+          cardMatch = true; matches++;
+          s.innerHTML = plain.replace(new RegExp("(" + esc(q) + ")", "ig"), "<mark>$1</mark>");
+        } else {
+          s.textContent = plain;
+        }
+      });
+      if (q && card.querySelector("h3").textContent.toLowerCase().indexOf(q) !== -1) cardMatch = true;
+      card.style.display = cardMatch ? "" : "none";
+      if (cardMatch) visible++;
+    });
+    emptyEl.style.display = visible ? "none" : "block";
+    countEl.textContent = q ? (matches + " match" + (matches === 1 ? "" : "es") + " · " +
+      visible + (visible === 1 ? " category" : " categories")) : "";
+  }
+  if (search) search.addEventListener("input", filterSkills);
+
+  /* ===== direct message form -> prefilled email ===== */
+  var form = document.getElementById("dmForm");
+  var note = document.getElementById("dmNote");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("dmName").value.trim();
+    var email = document.getElementById("dmEmail").value.trim();
+    var company = document.getElementById("dmCompany").value.trim();
+    var role = document.getElementById("dmRole").value.trim();
+    var topic = document.getElementById("dmTopic").value;
+    var msg = document.getElementById("dmMsg").value.trim();
+    if (!name || !email || !msg || email.indexOf("@") === -1) {
+      note.className = "form-note";
+      note.innerHTML = "<strong>Almost there:</strong> please add your name, a valid email and your message, then send again.";
+      return;
+    }
+    var subject = topic + (role ? " — " + role : "") + (company ? " at " + company : "") + " (via Aria Iqbal portfolio)";
+    var body = "Hi Aria,\n\n" + msg + "\n\n—\n" + name +
+      (company ? "\n" + company : "") +
+      (role ? "\nRole / opportunity: " + role : "") +
+      "\nReply to: " + email;
+    var a = document.createElement("a");
+    a.href = "mailto:ariaiqbal12@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    note.className = "form-note success";
+    note.textContent = "Your email app should now be open with the message prefilled to ariaiqbal12@gmail.com — press send there and it lands in my inbox. I reply to " + email + ".";
+  });
+
+  /* ===== chatbot: Aria answers in first person, from her portfolio ===== */
+  var launch = document.getElementById("chatLaunch");
+  var panel = document.getElementById("chatPanel");
+  var closeBtn = document.getElementById("chatClose");
+  var bodyEl = document.getElementById("chatBody");
+  var suggestEl = document.getElementById("chatSuggest");
+  var chatForm = document.getElementById("chatForm");
+  var chatInput = document.getElementById("chatInput");
+  var greeted = false;
+
+  var DM = '<a href="#contact" data-chat-link>Send a Direct Message</a>';
+  var GH = '<a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">github.com/ARIAIQBAL</a>';
+  var MAIL = '<a href="mailto:ariaiqbal12@gmail.com">ariaiqbal12@gmail.com</a>';
+
+  var KB = [
+    {k:["companies","company","employers","worked at","where have you worked","organizations"],
+     a:"I've worked at three companies:\n\n1. Truetech (Jan 2024 — Present) — Lead Data Architect & Principal Engineer.\n2. Starschema (Mar 2021 — Dec 2023) — Senior Data Engineer & Architect.\n3. Solace (Jan 2016 — Feb 2021) — Data Architect.\n\nEach role, with its measured impact, is in 02 · Experience."},
+    {k:["github links","project links","repository","repositories link","code link","portfolio link","website link"],
+     a:"Here are my verified GitHub links:\n\n• Profile: " + GH + "\n• Lakehouse: <a href=\"https://github.com/ARIAIQBAL/enterprise-lakehouse-modernization\" target=\"_blank\" rel=\"noopener\">enterprise-lakehouse-modernization</a>\n• Streaming: <a href=\"https://github.com/ARIAIQBAL/real-time-event-platform\" target=\"_blank\" rel=\"noopener\">real-time-event-platform</a>\n• AI / RAG: <a href=\"https://github.com/ARIAIQBAL/production-rag-data-infrastructure\" target=\"_blank\" rel=\"noopener\">production-rag-data-infrastructure</a>"},
+    {k:["experience","career","worked","work history","jobs","truetech","starschema","solace","background","years"],
+     a:"I have over a decade of experience across three chapters:\n\n• Lead Data Architect & Principal Engineer at Truetech (Jan 2024 — Present) — Iceberg lakehouse, 450M+ events/day streaming, production RAG infrastructure.\n• Senior Data Engineer & Architect at Starschema (2021 — 2023) — Azure/GCP pipelines, dbt, near-real-time ingestion.\n• Data Architect at Solace (2016 — 2021) — dimensional modeling, Data Vault, +30% transactional throughput.\n\nScroll to 02 · Experience for my full impact list."},
+    {k:["project","projects","portfolio","case","flagship","selected work","built","build"],
+     a:"My three flagship platforms:\n\n1. Enterprise Multi-Cloud Lakehouse Modernization — 2.5 PB migrated to Apache Iceberg, −45% query latency.\n2. Real-Time Streaming Platform — Kafka/Flink/CDC at 450M+ events a day, −60% data incidents.\n3. Production AI & RAG Infrastructure — Pinecone vector search + Neo4j knowledge graph, governed and always fresh.\n\nSee 03 · Selected Projects, and my code at " + GH + "."},
+    {k:["lakehouse","iceberg","hadoop","trino","databricks","snowflake","medallion","data mesh"],
+     a:"Lakehouse architecture is my core strength: I modernized a legacy Hadoop/Hive estate into an Apache Iceberg lakehouse on S3 (2.5 PB), with governed medallion models, automated compaction and Trino optimization cutting query latency 45%. I also work with Databricks, Snowflake, data mesh and Data Vault 2.0."},
+    {k:["stream","kafka","flink","cdc","real-time","real time","events","kinesis","pub/sub"],
+     a:"I design and operate high-throughput streaming with Kafka, Flink and CDC — currently more than 450 million events daily, with schema validation, event replay, dead-letter processing and SLA monitoring. I also use AWS Kinesis, Google Pub/Sub and Dataflow for near-real-time ingestion."},
+    {k:["ai","rag","ml","machine learning","vector","embedding","pinecone","llm","genai","feature store"],
+     a:"I build production data infrastructure for ML and generative AI: document-processing, embedding and vector-indexing pipelines (Pinecone, pgvector), a Neo4j knowledge graph, feature stores and incremental index refresh — governed with full metadata lineage and RBAC."},
+    {k:["skill","stack","tools","technologies","tech","languages","python","sql","spark","dbt","airflow"],
+     a:"My core stack: Python, SQL, PySpark, Scala · Databricks, Snowflake, Spark, Iceberg, Trino · Airflow, dbt, Azure Data Factory, Fivetran · Kafka, Flink, Kinesis, Pub/Sub · AWS, Azure, GCP · Terraform, Kubernetes, Docker, CI/CD · RAG, vector search, feature stores.\n\nTry the search box in 04 · Skills to filter my full index."},
+    {k:["cloud","aws","azure","gcp","google cloud"],
+     a:"I work across all three clouds — AWS (S3, Glue, Redshift, EMR, Kinesis), Azure (Synapse, ADLS Gen2, Data Factory, Cosmos DB) and GCP (BigQuery, Pub/Sub, Dataflow, Bigtable) — including multi-cloud lakehouse architecture spanning AWS and Azure storage."},
+    {k:["available","availability","open to","hiring","hire","role","opportunity","remote","contract","full-time","full time","job"],
+     a:"Yes — I'm open to remote roles across the USA: Principal / Lead Data Engineering and Data Architecture, platform modernization, or streaming & AI infrastructure work. I'm based in Grand Rapids, Michigan.\n\nFastest route: " + DM + " with the role, company and location."},
+    {k:["contact","email","reach","message","talk","call","meet","book","schedule","phone"],
+     a:"The fastest way to reach me is the Direct Message form — it opens your email app prefilled to " + MAIL + ", and I reply to your address.\n\n" + DM + " · or write directly to " + MAIL + "."},
+    {k:["github","code","repo","repositories","open source"],
+     a:"My GitHub is " + GH + " — Principal Data Engineer | Enterprise Data Architect | Lakehouse, Streaming, Cloud & AI Data Infrastructure. The Projects tab lists my repositories."},
+    {k:["location","based","where","grand rapids","michigan","relocate","timezone"],
+     a:"I'm based in Grand Rapids, Michigan, and I work remotely with teams across the USA."},
+    {k:["education","degree","university","study","studied","college"],
+     a:"I hold a Bachelor's Degree in Computer Science from the University of Engineering and Technology (UET)."},
+    {k:["lead","leadership","mentor","team","manage","architect reviews"],
+     a:"I combine hands-on engineering with architectural ownership: I mentor 12 data engineers, lead architecture reviews, and standardized platform provisioning with Terraform, Kubernetes, Helm and CI/CD — cutting cloud costs 35% and production data incidents 60%."},
+    {k:["governance","quality","lineage","security","hipaa","gdpr","soc","rbac","contracts"],
+     a:"Governance is built into my platforms: data contracts, schema validation, quality controls (Great Expectations), lineage and RBAC — HIPAA, GDPR and SOC 2 aware. Those controls reduced downstream production incidents by 60%."},
+    {k:["cost","saving","optimize","performance","latency","throughput","impact","results","metrics","numbers"],
+     a:"Measured outcomes from my platforms:\n\n• 450M+ events streamed daily\n• 2.5 PB lakehouse modernized\n• −45% analytical query latency\n• −60% production data incidents\n• −35% cloud infrastructure cost\n• +30% transactional throughput\n• 12 data engineers mentored"},
+    {k:["salary","rate","compensation","pay","price"],
+     a:"Compensation depends on the role and scope — the best next step is a direct conversation. " + DM + " with the role details and I'll reply by email."},
+    {k:["resume","cv","linkedin"],
+     a:"This portfolio carries my full experience, projects and stack. For a résumé or anything not covered here, " + DM + " or email " + MAIL + " — and my code is at " + GH + "."},
+    {k:["who","about","introduce","yourself","aria"],
+     a:"I'm Aria Iqbal, a Principal Data Engineer and Enterprise Data Architect in Grand Rapids, Michigan, with over a decade of experience building enterprise-scale data platforms across AWS, Azure and GCP — lakehouse modernization, real-time streaming at 450M+ events a day, and production AI/RAG data infrastructure."},
+    {k:["hello","hi","hey","salam","assalam"],
+     a:"Hello! Ask me about my experience, flagship projects, stack or availability. What would you like to know?"}
+  ];
+  var FALLBACK = "I can answer from my portfolio — try asking about my experience, flagship projects, lakehouse/streaming/AI work, stack, or availability.\n\nFor anything else, " + DM + " and I'll reply by email.";
+
+  function answer(q){
+    var s = " " + q.toLowerCase() + " ";
+    var best = null, bestScore = 0;
+    KB.forEach(function(item){
+      var score = 0;
+      item.k.forEach(function(kw){ if (s.indexOf(kw) !== -1) score += kw.length; });
+      if (score > bestScore) { bestScore = score; best = item; }
+    });
+    return best ? best.a : FALLBACK;
+  }
+  function addMsg(text, who){
+    var div = document.createElement("div");
+    div.className = "msg " + who;
+    if (who === "bot") div.innerHTML = text; else div.textContent = text;
+    bodyEl.appendChild(div);
+    bodyEl.scrollTop = bodyEl.scrollHeight;
+    return div;
+  }
+  function botReply(q){
+    var typing = addMsg('<span class="typing"><i></i><i></i><i></i></span>', "bot");
+    setTimeout(function(){
+      typing.innerHTML = answer(q);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+    }, reduced ? 60 : 680);
+  }
+  ["Which companies have you worked at?", "Show me your projects with GitHub links",
+   "What is your experience?", "Your core stack?",
+   "Are you available for remote roles?", "How do I contact you?"].forEach(function(text){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = text;
+    b.addEventListener("click", function(){ addMsg(text, "user"); botReply(text); });
+    suggestEl.appendChild(b);
+  });
+  function openChat(){
+    panel.classList.add("open");
+    launch.setAttribute("aria-expanded", "true");
+    if (!greeted) {
+      greeted = true;
+      addMsg("Hi, I'm Aria Iqbal. Ask me about the companies I've worked at, my flagship projects and their GitHub links, my stack, or my availability — or tap a question below.", "bot");
+    }
+    setTimeout(function(){ chatInput.focus(); }, 90);
+  }
+  function closeChat(){
+    panel.classList.remove("open");
+    launch.setAttribute("aria-expanded", "false");
+    launch.focus();
+  }
+  launch.addEventListener("click", function(){
+    if (panel.classList.contains("open")) closeChat(); else openChat();
+  });
+  document.querySelectorAll(".ask-aria").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var q = btn.getAttribute("data-question") || "Tell me about your work";
+      openChat();
+      addMsg(q, "user");
+      botReply(q);
+    });
+  });
+  closeBtn.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && panel.classList.contains("open")) closeChat();
+  });
+  bodyEl.addEventListener("click", function(e){
+    if (e.target.closest && e.target.closest("[data-chat-link]")) {
+      panel.classList.remove("open");
+      launch.setAttribute("aria-expanded", "false");
+    }
+  });
+  chatForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = "";
+    addMsg(q, "user");
+    botReply(q);
+  });
+})();
+</script>
+</body>
+</html>
