@@ -487,6 +487,10 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
 .msg.bot{background:rgba(255,255,255,.06);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
 .msg.user{background:var(--grad);color:#03141b;font-weight:700;align-self:flex-end;border-bottom-right-radius:6px}
 .msg a{font-weight:800}
+.msg a.chat-cta{display:inline-block;margin-top:4px;padding:11px 18px;border-radius:99px;
+  background:var(--grad);color:#03141b;text-decoration:none;font-weight:800;
+  box-shadow:0 10px 26px rgba(34,211,238,.28);transition:transform .25s ease,box-shadow .25s ease}
+.msg a.chat-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(129,140,248,.4)}
 .suggest{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);
   max-height:118px;overflow-y:auto}
 .suggest button{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ink);
@@ -1051,6 +1055,7 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
             <div class="field full"><label for="dmTopic">Topic</label>
               <select id="dmTopic" name="topic">
                 <option>Role opportunity</option>
+                <option>Meeting request</option>
                 <option>Project / consulting</option>
                 <option>Platform modernization</option>
                 <option>Streaming &amp; AI infrastructure</option>
@@ -1513,6 +1518,7 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
   var greeted = false;
 
   var DM = '<a href="#contact" data-chat-link>Send a Direct Message</a>';
+  var DM_MEETING = '<a class="chat-cta" href="#contact" data-chat-link data-dm-prefill="meeting">Send a Direct Message to request a meeting →</a>';
   var GH = '<a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">github.com/ARIAIQBAL</a>';
   var MAIL = '<a href="mailto:ariaiqbal12@gmail.com">ariaiqbal12@gmail.com</a>';
 
@@ -1527,7 +1533,29 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
 
   var DEFAULT_CHIPS = ["Which companies have you worked at?", "Show me your projects with GitHub links",
     "What is your experience?", "Do you know Kafka and Iceberg?",
-    "Are you available for remote roles?", "How do I contact you?"];
+    "Are you available for remote roles?", "Can I schedule a meeting?", "How do I contact you?"];
+
+  /* ---- meeting requests: the chat guides, it never books or confirms.
+     Aria confirms personally by email after a Direct Message. ---- */
+  var MEETING_ANSWER = "I'd be glad to meet — and here's the professional way to set it up.\n\n" +
+    "I can answer anything about my work right here, but I can't book or confirm a meeting from this chat, " +
+    "and no time is confirmed until I reply by email. To request a meeting:\n\n" +
+    "1. Tap the button below — the Direct Message form opens with \"Meeting request\" selected and a short template ready.\n" +
+    "2. Add your name, email, company and the role or project.\n" +
+    "3. In the message, include the purpose/agenda and 2–3 times that work for you, with your timezone " +
+    "(add your Zoom / Google Meet / Teams link if you already have one).\n" +
+    "4. Press send in your email app — it lands in my inbox at " + MAIL + ", and I reply to confirm a time or suggest an alternative.\n\n" +
+    DM_MEETING;
+  var MEETING_ANSWER_UR = "Meeting ke liye khushi se — bas tareeqa ye hai:\n\n" +
+    "Apne kaam ke baare mein main yahin har sawal ka jawab de sakti hoon, lekin is chat se meeting book ya confirm nahi ho sakti, " +
+    "aur koi time tab tak confirmed nahi jab tak main email par jawab na dun. Meeting request karne ke liye:\n\n" +
+    "1. Neeche wala button dabayein — Direct Message form \"Meeting request\" topic aur ready template ke saath khul jayega.\n" +
+    "2. Apna naam, email, company aur role/project likhein.\n" +
+    "3. Message mein purpose/agenda aur 2–3 munasib times timezone ke saath dein " +
+    "(agar Zoom / Google Meet / Teams link hai to wo bhi add kar dein).\n" +
+    "4. Email app mein send dabayein — message mere inbox " + MAIL + " mein aayega, aur main email par time confirm karungi ya alternative dungi.\n\n" +
+    DM_MEETING;
+  var MEETING_CHIPS = ["What should I include in the message?", "Are you available for remote roles?", "What is your experience?"];
 
   /* ---- skill index: every tool on the page, with where I used it ---- */
   var SKILLS = [
@@ -1669,18 +1697,24 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
       when: "I'm open to remote USA roles now — timing and start date are best discussed directly. " + DM + " with the role details.",
       link: "Reach me here: " + DM + " · " + MAIL + " · " + GH},
     contact: {label: "contacting me",
-      more: "The Direct Message form is the fastest route: it opens your email app prefilled to " + MAIL + " — press send and it lands in my inbox. I reply to your email address.\n\n" + DM,
+      more: "The Direct Message form is the fastest route: it opens your email app prefilled to " + MAIL + " — press send and it lands in my inbox. I reply to your email address.\n\nTo request a meeting, use the meeting button instead — it preselects \"Meeting request\" and a template for your agenda and proposed times.\n\n" + DM_MEETING,
       impact: "Include the role, company, location and what success looks like — the more detail, the better my reply.",
       tools: "You can also see my work first: " + GH + " and the projects in 03 · Selected Projects.",
       when: "Send a message any time — I reply by email to the address you provide. " + DM,
-      link: DM + " · " + MAIL + " · " + GH + " · " + SITE}
+      link: DM + " · " + MAIL + " · " + GH + " · " + SITE},
+    meeting: {label: "requesting a meeting",
+      more: MEETING_ANSWER,
+      impact: "For a meeting request, include: your name and email, company, the role or project, a short purpose/agenda, and 2–3 proposed times with your timezone. If you already have a Zoom / Google Meet / Teams link, add that too.\n\n" + DM_MEETING,
+      tools: "For a meeting request, include: your name and email, company, the role or project, a short purpose/agenda, and 2–3 proposed times with your timezone. If you already have a Zoom / Google Meet / Teams link, add that too.\n\n" + DM_MEETING,
+      when: "Send the request any time via Direct Message — I confirm the meeting personally by email reply, or suggest an alternative time. Nothing is confirmed from this chat alone.\n\n" + DM_MEETING,
+      link: DM_MEETING + "\n\nEmail: " + MAIL}
   };
 
   /* ---- intents ---- */
   var INTENTS = [
     {id:"greeting", topic:null, p:["hello","hi","hey","hi there","hey there","good morning","good afternoon","good evening","assalam o alaikum","assalamualaikum","salam","aoa"], w:["hello","hey","salam","aoa"],
-     a:"Hello, and welcome. I'm Aria Iqbal, Principal Data Engineer. Ask me about my experience, the companies I've worked at, my flagship projects, any tool in my stack, or my availability — or tap a question below.",
-     ur:"Wa alaikum assalam! Main Aria Iqbal hoon, Principal Data Engineer. Mere experience, companies, projects, stack ya availability ke baare mein kuch bhi poochhein — ya neeche diye sawalon par tap karein.",
+     a:"Hello, and welcome. I'm Aria Iqbal, Principal Data Engineer. Ask me about my experience, the companies I've worked at, my flagship projects, any tool in my stack, or my availability — and if you'd like to meet, ask me to schedule a meeting and I'll guide you to the Direct Message form.",
+     ur:"Wa alaikum assalam! Main Aria Iqbal hoon, Principal Data Engineer. Mere experience, companies, projects, stack ya availability ke baare mein kuch bhi poochhein — aur meeting chahiye ho to bas keh dein, main aap ko Direct Message form tak guide kar dungi.",
      chips:DEFAULT_CHIPS},
     {id:"thanks", topic:null, p:["thank you","thanks a lot","shukriya","bohat shukriya","great thanks"], w:["thanks","thank","shukriya"],
      a:"You're welcome. If you'd like to discuss a role or project, " + DM + " — I reply by email.",
@@ -1776,7 +1810,7 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     {id:"availability", topic:"availability", p:["are you available","your availability","open to work","open to roles","looking for a job","looking for work","available for","hire you","hiring","job opportunity","new role","available ho","kaam chahiye","job chahiye"], w:["available","availability","hiring","opportunity"],
      a:TOPICS.availability.more,
      ur:"Ji, main USA mein remote Principal / Lead Data Engineering aur Data Architecture roles ke liye open hoon — platform modernization, streaming aur AI infrastructure mera focus hai. Grand Rapids, Michigan mein based hoon.\n\nRole ki detail ke saath " + DM + " karein, main email par jawab dungi.",
-     chips:["How do I contact you?","What is your experience?","Show me your projects with GitHub links"]},
+     chips:["Can I schedule a meeting?","How do I contact you?","What is your experience?"]},
     {id:"whyHire", topic:"availability", p:["why should we hire","why hire you","your strengths","strengths","best fit","what makes you","unique"], w:["strengths"],
      a:"Three reasons teams bring me in:\n\n1. Scale with proof — 450M+ events/day streaming and a 2.5 PB lakehouse migration, with measured outcomes (−45% latency, −60% incidents, −35% cost).\n2. Architecture + hands-on — I lead architecture reviews and mentor 12 engineers, and I still build the pipelines myself.\n3. Modern stack, governed — Iceberg, Kafka/Flink, RAG/vector search across AWS/Azure/GCP, with contracts, lineage and RBAC built in.\n\nIf that matches your role, " + DM + ".",
      chips:["What was your biggest impact?","Are you available for remote roles?","How do I contact you?"]},
@@ -1803,9 +1837,10 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     {id:"notice", topic:"availability", p:["notice period","start date","when can you start","joining date","available to start","how soon"], w:["notice"],
      a:"I'm open to remote USA roles now; exact start timing depends on the role and transition, so it's best discussed directly. " + DM + " with the role and your timeline and I'll reply by email.",
      chips:["Are you available for remote roles?","How do I contact you?","What is your experience?"]},
-    {id:"interview", topic:"contact", p:["schedule a call","schedule an interview","book a call","book a meeting","interview","set up a call","talk to you","speak with you","call with you","meeting"], w:["interview","meeting"],
-     a:"I'd be glad to talk. Send the role, company and a few times that work for you via " + DM + " (or " + MAIL + ") and I'll reply by email to set it up.",
-     chips:["How do I contact you?","Are you available for remote roles?","What is your experience?"]},
+    {id:"meeting", topic:"meeting", p:["schedule a call","schedule an interview","schedule a meeting","book a call","book a meeting","book time","fix a meeting","arrange a meeting","arrange a call","set up a call","set up a meeting","meeting with you","call with you","talk to you","speak with you","discuss with you","meet you","can we meet","can we talk","lets talk","let us talk","zoom call","google meet","microsoft teams","teams call","calendly","calendar link","booking link","your calendar","what should i include","meeting fix","call schedule","meeting schedule","baat karni","mulaqat","interview","meeting"], w:["interview","meeting","calendly","zoom"],
+     a:MEETING_ANSWER,
+     ur:MEETING_ANSWER_UR,
+     chips:MEETING_CHIPS},
     {id:"contact", topic:"contact", p:["contact you","contact info","your email","email address","reach you","get in touch","message you","contact kaise","email kya","rabta"], w:["contact","email","reach"],
      a:TOPICS.contact.more + "\n\nEmail: " + MAIL + " · GitHub: " + GH + " · Portfolio: " + SITE,
      ur:"Sab se tez tareeqa Direct Message form hai — aapki email app " + MAIL + " par prefilled khul jayegi, send dabayein aur message mere inbox mein aa jayega. Main aapke email par jawab dungi.\n\n" + DM,
@@ -1832,7 +1867,7 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
      a:"I keep this portfolio focused on my professional work. Happy to answer anything about my experience, projects, stack or availability — or " + DM + " for a direct conversation.",
      chips:DEFAULT_CHIPS},
     {id:"help", topic:null, p:["help","what can you do","what can i ask","help me","options","menu"], w:["help"],
-     a:"Ask me anything about Aria's work, for example:\n\n• \"Which companies have you worked at?\"\n• \"Tell me about the streaming project\"\n• \"Do you know Kafka?\" (any tool in the stack)\n• \"What was your biggest impact?\"\n• \"Are you available for remote roles?\"\n• \"How do I contact you?\"\n\nFollow-ups work too — after an answer, try \"tell me more\", \"what was the impact?\" or \"link?\"",
+     a:"Ask me anything about Aria's work, for example:\n\n• \"Which companies have you worked at?\"\n• \"Tell me about the streaming project\"\n• \"Do you know Kafka?\" (any tool in the stack)\n• \"What was your biggest impact?\"\n• \"Are you available for remote roles?\"\n• \"Can I schedule a meeting?\" — I'll guide you to the Direct Message form to request one\n• \"How do I contact you?\"\n\nFollow-ups work too — after an answer, try \"tell me more\", \"what was the impact?\" or \"link?\"",
      chips:DEFAULT_CHIPS}
   ];
 
@@ -1862,8 +1897,8 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
   function tokensOf(s) { return s.trim().split(" ").filter(Boolean); }
   function hasPhrase(s, phrase) { return s.indexOf(" " + phrase + " ") !== -1; }
 
-  var URDU_WORDS = ["kya","kaise","kahan","kitna","kitni","kitne","aap","apka","apki","apke","mujhe","batao","bataein","dikhao","shukriya","salam","kaam","tajurba","chahiye","hoon","hai","mein","kon","kaun","konse","kaun se","rehti","karoon","karo","salary kitni"];
-  var URDU_STRONG = ["kaise","kahan","kitni","kitna","apka","apki","dikhao","batao","tajurba","chahiye","karoon","shukriya"];
+  var URDU_WORDS = ["kya","kaise","kahan","kitna","kitni","kitne","aap","apka","apki","apke","mujhe","batao","bataein","dikhao","shukriya","salam","kaam","tajurba","chahiye","hoon","hai","mein","kon","kaun","konse","kaun se","rehti","karoon","karo","karni","karna","baat","mulaqat","milna","waqt","salary kitni"];
+  var URDU_STRONG = ["kaise","kahan","kitni","kitna","apka","apki","dikhao","batao","tajurba","chahiye","karoon","shukriya","karni","mulaqat"];
   function isUrdu(s, toks) {
     var hits = 0;
     URDU_WORDS.forEach(function (w) { if (hasPhrase(s, w)) hits++; });
@@ -1948,6 +1983,33 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     return null;
   }
 
+  /* A meeting request is guided to Direct Message — never booked or
+     confirmed in chat, whatever time/platform the visitor proposes. */
+  function isMeetingRequest(s, toks) {
+    var scheduling = /\b(schedule|scheduled|scheduling|book|booked|booking|arrange|fix|setup|organize|organise|reschedule)\b/.test(s) ||
+      /\bset up\b/.test(s);
+    /* asking about interviews in general is not a meeting request */
+    if (/\b(interview|meeting)\b/.test(s) &&
+        /\b(prepare|preparation|tips|questions|process|experience at|notes)\b/.test(s) && !scheduling &&
+        !/\b(can|could|shall) (we|i|you)\b/.test(s)) return false;
+    if (scheduling && /\b(meeting|call|interview|chat|discussion|time|meet|talk|speak|zoom|teams)\b/.test(s)) return true;
+    if (/\b(meeting|call|interview|mulaqat|baat)\b[^.]*\b(fix|schedule|book|arrange|karni|karna|chahiye|ho sakti|ho sakta)\b/.test(s)) return true;
+    if (/\b(lets|let us) (talk|meet|discuss|chat|call|speak)\b/.test(s)) return true;
+    if (/\b(can|could|shall) (we|i|you)\b[^.]*\b(meet|talk|speak|discuss|call|chat)\b/.test(s)) return true;
+    if (/\b(want|wanted|would like|like|need|wish|hope) to (meet|talk|speak|discuss|call|chat)\b/.test(s)) return true;
+    if (/\b(want|wanted|would like|like|need|wish|hope)\b[^.]*\b(meet|talk|speak|discuss|call|chat)\b/.test(s) &&
+        /\b(you|aria|role|opportunity|project|position|job|work)\b/.test(s)) return true;
+    if (/\b(zoom|google meet|microsoft teams|teams call|calendly|calendar link|booking link|your calendar|meet you|meeting with you|call with you|talk to you|speak with you|discuss with you|mulaqat)\b/.test(s)) return true;
+    if (/\bdiscuss\b[^.]*\b(role|opportunity|project|position|job)\b/.test(s)) return true;
+    if (/\b(available|free)\b[^.]*\b(call|meeting|chat|talk|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(s) &&
+        /\b(call|meeting|chat|talk|tomorrow|today|tonight)\b/.test(s)) return true;
+    if (/\b(tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday)\b[^.]*\b(call|meeting|meet|talk|chat)\b/.test(s)) return true;
+    if (/\b(what|which) time (works|suits)\b/.test(s)) return true;
+    if (/\b(book|pencil) me in\b/.test(s)) return true;
+    if (toks.length <= 3 && /\b(meeting|interview)\b/.test(s)) return true;
+    return false;
+  }
+
   function respond(q) {
     var s = normalize(q);
     var toks = tokensOf(s);
@@ -1956,12 +2018,30 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     var ranked = scoreIntents(s, toks);
     var top = ranked[0] || null;
     var aspect = aspectOf(s);
+
+    /* meeting / call / interview requests: guide to Direct Message.
+       Runs before skill/follow-up handling so a proposed time, platform
+       or "are you available for a call tomorrow?" can never be read as
+       a confirmation or a generic availability answer. */
+    if (isMeetingRequest(s, toks)) {
+      lastTopic = "meeting"; lastIntent = "meeting";
+      return { html: urdu ? MEETING_ANSWER_UR : MEETING_ANSWER, chips: MEETING_CHIPS };
+    }
+    /* follow-ups inside the meeting flow */
+    if (lastIntent === "meeting" &&
+        /\b(include|details|next|then what|what now|how long|reply|confirm|confirmed|works for you|that time|this time)\b/.test(s)) {
+      if (/\b(include|details)\b/.test(s)) {
+        return { html: TOPICS.meeting.impact, chips: MEETING_CHIPS };
+      }
+      return { html: "Just send the Direct Message with your agenda and 2–3 proposed times (with timezone) — that's the step that reaches me. I then reply by email to confirm a time or suggest an alternative; no time is confirmed from this chat alone.\n\n" + DM_MEETING,
+               chips: MEETING_CHIPS };
+    }
     var followUp = /\b(more|detail|details|elaborate|expand|continue|that|it|there|this|them|those)\b/.test(s) || toks.length <= 5;
 
     /* follow-up about the previous topic: "tell me more", "impact?", "link?" */
     var namedNew = skills.length > 0 || (top && top.score >= 12 && top.intent.topic && top.intent.topic !== lastTopic);
     if (lastTopic && TOPICS[lastTopic] && aspect && followUp && !namedNew &&
-        !(top && top.score >= 15 && ["contact","availability","salary","visa","notice","interview"].indexOf(top.intent.id) !== -1)) {
+        !(top && top.score >= 15 && ["contact","availability","salary","visa","notice","meeting"].indexOf(top.intent.id) !== -1)) {
       var t = TOPICS[lastTopic];
       return { html: t[aspect] || t.more,
                chips: ["Tell me more", "What was the impact?", "Which tools were used?", "GitHub links please", "How do I contact you?"] };
@@ -2075,7 +2155,7 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     launch.setAttribute("aria-expanded", "true");
     if (!greeted) {
       greeted = true;
-      addMsg("Hi, I'm Aria Iqbal, Principal Data Engineer. Ask me anything about my work — companies, flagship projects with GitHub links, any tool in my stack (try \"Do you know Kafka?\"), my impact, or my availability. Follow-ups work too: after an answer, ask \"tell me more\" or \"what was the impact?\"", "bot");
+      addMsg("Hi, I'm Aria Iqbal, Principal Data Engineer. Ask me anything about my work — companies, flagship projects with GitHub links, any tool in my stack (try \"Do you know Kafka?\"), my impact, or my availability. Want to meet? Ask me to schedule a meeting and I'll guide you to the Direct Message form. Follow-ups work too: after an answer, ask \"tell me more\" or \"what was the impact?\"", "bot");
     }
     setTimeout(function(){ chatInput.focus(); }, 90);
   }
@@ -2100,9 +2180,25 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     if (e.key === "Escape" && panel.classList.contains("open")) closeChat();
   });
   bodyEl.addEventListener("click", function(e){
-    if (e.target.closest && e.target.closest("[data-chat-link]")) {
+    var link = e.target.closest && e.target.closest("[data-chat-link]");
+    if (link) {
       panel.classList.remove("open");
       launch.setAttribute("aria-expanded", "false");
+      /* meeting CTA: preselect the topic and drop in a request template
+         (never overwriting anything the visitor already wrote) */
+      if (link.getAttribute("data-dm-prefill") === "meeting") {
+        var topicEl = document.getElementById("dmTopic");
+        var msgEl = document.getElementById("dmMsg");
+        var nameEl = document.getElementById("dmName");
+        if (topicEl) topicEl.value = "Meeting request";
+        if (msgEl && !msgEl.value.trim()) {
+          msgEl.value = "I'd like to request a meeting about [role / project].\n\n" +
+            "Purpose / agenda: \n" +
+            "Proposed times (please include your timezone): \n" +
+            "Meeting link (Zoom / Google Meet / Teams, if you have one): ";
+        }
+        if (nameEl) setTimeout(function(){ nameEl.focus({ preventScroll: true }); }, 650);
+      }
     }
   });
   chatForm.addEventListener("submit", function(e){
