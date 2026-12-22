@@ -1095,13 +1095,13 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
 <div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Chat with Aria Iqbal">
   <div class="chat-head">
     <div class="mark" aria-hidden="true">AI</div>
-    <div><b>Aria Iqbal</b><span>principal data engineer · ask about my work</span></div>
+    <div><b>Aria Iqbal</b><span>principal data engineer · answers from my portfolio</span></div>
     <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
   </div>
   <div class="chat-body" id="chatBody" aria-live="polite"></div>
   <div class="suggest" id="chatSuggest"></div>
   <form class="chat-form" id="chatForm">
-    <input id="chatInput" type="text" placeholder="Ask Aria about companies, projects, stack…" autocomplete="off" aria-label="Your question">
+    <input id="chatInput" type="text" placeholder="Ask about experience, projects, tools, availability…" autocomplete="off" aria-label="Your question">
     <button class="chat-send" type="submit">Send</button>
   </form>
 </div>
@@ -1499,7 +1499,10 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
     note.textContent = "Your email app should now be open with the message prefilled to ariaiqbal12@gmail.com — press send there and it lands in my inbox. I reply to " + email + ".";
   });
 
-  /* ===== chatbot: Aria answers in first person, from her portfolio ===== */
+  /* ===== chatbot: Aria answers in first person, from her portfolio.
+     On-page knowledge engine (static page, no live AI API): intent +
+     skill-index matching with conversation context. Anything not on
+     the page is routed to Direct Message / email, never invented. */
   var launch = document.getElementById("chatLaunch");
   var panel = document.getElementById("chatPanel");
   var closeBtn = document.getElementById("chatClose");
@@ -1513,62 +1516,533 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
   var GH = '<a href="https://github.com/ARIAIQBAL" target="_blank" rel="noopener">github.com/ARIAIQBAL</a>';
   var MAIL = '<a href="mailto:ariaiqbal12@gmail.com">ariaiqbal12@gmail.com</a>';
 
-  var KB = [
-    {k:["companies","company","employers","worked at","where have you worked","organizations"],
-     a:"I've worked at three companies:\n\n1. Truetech (Jan 2024 — Present) — Lead Data Architect & Principal Engineer.\n2. Starschema (Mar 2021 — Dec 2023) — Senior Data Engineer & Architect.\n3. Solace (Jan 2016 — Feb 2021) — Data Architect.\n\nEach role, with its measured impact, is in 02 · Experience."},
-    {k:["github links","project links","repository","repositories link","code link","portfolio link","website link"],
-     a:"Here are my verified GitHub links:\n\n• Profile: " + GH + "\n• Lakehouse: <a href=\"https://github.com/ARIAIQBAL/enterprise-lakehouse-modernization\" target=\"_blank\" rel=\"noopener\">enterprise-lakehouse-modernization</a>\n• Streaming: <a href=\"https://github.com/ARIAIQBAL/real-time-event-platform\" target=\"_blank\" rel=\"noopener\">real-time-event-platform</a>\n• AI / RAG: <a href=\"https://github.com/ARIAIQBAL/production-rag-data-infrastructure\" target=\"_blank\" rel=\"noopener\">production-rag-data-infrastructure</a>"},
-    {k:["experience","career","worked","work history","jobs","truetech","starschema","solace","background","years"],
-     a:"I have over a decade of experience across three chapters:\n\n• Lead Data Architect & Principal Engineer at Truetech (Jan 2024 — Present) — Iceberg lakehouse, 450M+ events/day streaming, production RAG infrastructure.\n• Senior Data Engineer & Architect at Starschema (2021 — 2023) — Azure/GCP pipelines, dbt, near-real-time ingestion.\n• Data Architect at Solace (2016 — 2021) — dimensional modeling, Data Vault, +30% transactional throughput.\n\nScroll to 02 · Experience for my full impact list."},
-    {k:["project","projects","portfolio","case","flagship","selected work","built","build"],
-     a:"My three flagship platforms:\n\n1. Enterprise Multi-Cloud Lakehouse Modernization — 2.5 PB migrated to Apache Iceberg, −45% query latency.\n2. Real-Time Streaming Platform — Kafka/Flink/CDC at 450M+ events a day, −60% data incidents.\n3. Production AI & RAG Infrastructure — Pinecone vector search + Neo4j knowledge graph, governed and always fresh.\n\nSee 03 · Selected Projects, and my code at " + GH + "."},
-    {k:["lakehouse","iceberg","hadoop","trino","databricks","snowflake","medallion","data mesh"],
-     a:"Lakehouse architecture is my core strength: I modernized a legacy Hadoop/Hive estate into an Apache Iceberg lakehouse on S3 (2.5 PB), with governed medallion models, automated compaction and Trino optimization cutting query latency 45%. I also work with Databricks, Snowflake, data mesh and Data Vault 2.0."},
-    {k:["stream","kafka","flink","cdc","real-time","real time","events","kinesis","pub/sub"],
-     a:"I design and operate high-throughput streaming with Kafka, Flink and CDC — currently more than 450 million events daily, with schema validation, event replay, dead-letter processing and SLA monitoring. I also use AWS Kinesis, Google Pub/Sub and Dataflow for near-real-time ingestion."},
-    {k:["ai","rag","ml","machine learning","vector","embedding","pinecone","llm","genai","feature store"],
-     a:"I build production data infrastructure for ML and generative AI: document-processing, embedding and vector-indexing pipelines (Pinecone, pgvector), a Neo4j knowledge graph, feature stores and incremental index refresh — governed with full metadata lineage and RBAC."},
-    {k:["skill","stack","tools","technologies","tech","languages","python","sql","spark","dbt","airflow"],
-     a:"My core stack: Python, SQL, PySpark, Scala · Databricks, Snowflake, Spark, Iceberg, Trino · Airflow, dbt, Azure Data Factory, Fivetran · Kafka, Flink, Kinesis, Pub/Sub · AWS, Azure, GCP · Terraform, Kubernetes, Docker, CI/CD · RAG, vector search, feature stores.\n\nTry the search box in 04 · Skills to filter my full index."},
-    {k:["cloud","aws","azure","gcp","google cloud"],
-     a:"I work across all three clouds — AWS (S3, Glue, Redshift, EMR, Kinesis), Azure (Synapse, ADLS Gen2, Data Factory, Cosmos DB) and GCP (BigQuery, Pub/Sub, Dataflow, Bigtable) — including multi-cloud lakehouse architecture spanning AWS and Azure storage."},
-    {k:["available","availability","open to","hiring","hire","role","opportunity","remote","contract","full-time","full time","job"],
-     a:"Yes — I'm open to remote roles across the USA: Principal / Lead Data Engineering and Data Architecture, platform modernization, or streaming & AI infrastructure work. I'm based in Grand Rapids, Michigan.\n\nFastest route: " + DM + " with the role, company and location."},
-    {k:["contact","email","reach","message","talk","call","meet","book","schedule","phone"],
-     a:"The fastest way to reach me is the Direct Message form — it opens your email app prefilled to " + MAIL + ", and I reply to your address.\n\n" + DM + " · or write directly to " + MAIL + "."},
-    {k:["github","code","repo","repositories","open source"],
-     a:"My GitHub is " + GH + " — Principal Data Engineer | Enterprise Data Architect | Lakehouse, Streaming, Cloud & AI Data Infrastructure. The Projects tab lists my repositories."},
-    {k:["location","based","where","grand rapids","michigan","relocate","timezone"],
-     a:"I'm based in Grand Rapids, Michigan, and I work remotely with teams across the USA."},
-    {k:["education","degree","university","study","studied","college"],
-     a:"I hold a Bachelor's Degree in Computer Science from the University of Engineering and Technology (UET)."},
-    {k:["lead","leadership","mentor","team","manage","architect reviews"],
-     a:"I combine hands-on engineering with architectural ownership: I mentor 12 data engineers, lead architecture reviews, and standardized platform provisioning with Terraform, Kubernetes, Helm and CI/CD — cutting cloud costs 35% and production data incidents 60%."},
-    {k:["governance","quality","lineage","security","hipaa","gdpr","soc","rbac","contracts"],
-     a:"Governance is built into my platforms: data contracts, schema validation, quality controls (Great Expectations), lineage and RBAC — HIPAA, GDPR and SOC 2 aware. Those controls reduced downstream production incidents by 60%."},
-    {k:["cost","saving","optimize","performance","latency","throughput","impact","results","metrics","numbers"],
-     a:"Measured outcomes from my platforms:\n\n• 450M+ events streamed daily\n• 2.5 PB lakehouse modernized\n• −45% analytical query latency\n• −60% production data incidents\n• −35% cloud infrastructure cost\n• +30% transactional throughput\n• 12 data engineers mentored"},
-    {k:["salary","rate","compensation","pay","price"],
-     a:"Compensation depends on the role and scope — the best next step is a direct conversation. " + DM + " with the role details and I'll reply by email."},
-    {k:["resume","cv","linkedin"],
-     a:"This portfolio carries my full experience, projects and stack. For a résumé or anything not covered here, " + DM + " or email " + MAIL + " — and my code is at " + GH + "."},
-    {k:["who","about","introduce","yourself","aria"],
-     a:"I'm Aria Iqbal, a Principal Data Engineer and Enterprise Data Architect in Grand Rapids, Michigan, with over a decade of experience building enterprise-scale data platforms across AWS, Azure and GCP — lakehouse modernization, real-time streaming at 450M+ events a day, and production AI/RAG data infrastructure."},
-    {k:["hello","hi","hey","salam","assalam"],
-     a:"Hello! Ask me about my experience, flagship projects, stack or availability. What would you like to know?"}
-  ];
-  var FALLBACK = "I can answer from my portfolio — try asking about my experience, flagship projects, lakehouse/streaming/AI work, stack, or availability.\n\nFor anything else, " + DM + " and I'll reply by email.";
+  /* ===== answer engine: intent + skill index + conversation context =====
+     Answers are grounded in the portfolio/resume content on this page.
+     Anything not stated here (visa, notice period, salary, phone…) is
+     routed to a Direct Message instead of being invented. */
+  var SITE = '<a href="https://aria-iqbal.github.io/" target="_blank" rel="noopener">aria-iqbal.github.io</a>';
+  var REPO_LAKE = '<a href="https://github.com/ARIAIQBAL/enterprise-lakehouse-modernization" target="_blank" rel="noopener">enterprise-lakehouse-modernization</a>';
+  var REPO_STREAM = '<a href="https://github.com/ARIAIQBAL/real-time-event-platform" target="_blank" rel="noopener">real-time-event-platform</a>';
+  var REPO_RAG = '<a href="https://github.com/ARIAIQBAL/production-rag-data-infrastructure" target="_blank" rel="noopener">production-rag-data-infrastructure</a>';
 
-  function answer(q){
-    var s = " " + q.toLowerCase() + " ";
-    var best = null, bestScore = 0;
-    KB.forEach(function(item){
-      var score = 0;
-      item.k.forEach(function(kw){ if (s.indexOf(kw) !== -1) score += kw.length; });
-      if (score > bestScore) { bestScore = score; best = item; }
-    });
-    return best ? best.a : FALLBACK;
+  var DEFAULT_CHIPS = ["Which companies have you worked at?", "Show me your projects with GitHub links",
+    "What is your experience?", "Do you know Kafka and Iceberg?",
+    "Are you available for remote roles?", "How do I contact you?"];
+
+  /* ---- skill index: every tool on the page, with where I used it ---- */
+  var SKILLS = [
+    ["Python", ["python"], "Languages", "I've written Python throughout my career — automated integration pipelines at Solace (2016–2021), transformation workflows at Starschema, and today the document-processing, embedding and RAG pipelines at Truetech."],
+    ["SQL", ["sql"], "Languages", "SQL is core to everything I build: dimensional and Data Vault models at Solace, governed dbt models at Starschema, and Trino-optimized analytical queries on the Iceberg lakehouse at Truetech."],
+    ["PySpark", ["pyspark"], "Languages", "I engineered transformation workflows in PySpark at Starschema (2021–2023) for governed, business-ready datasets, on top of Apache Spark distributed processing."],
+    ["Scala", ["scala"], "Languages", "I used Scala alongside Python, PySpark and SQL at Starschema for transformation workflows on distributed enterprise sources."],
+    ["Java", ["java"], "Languages", "At Solace I modernized legacy Java/SQL workflows into maintainable Python-based distributed pipelines — so I know Java estates from the migration side."],
+    ["Bash", ["bash", "shell scripting"], "Languages", "I built automated integration pipelines in Python, SQL and Bash at Solace across multiple enterprise systems."],
+    ["Databricks", ["databricks"], "Platforms & Architecture", "Databricks is part of my lakehouse toolkit — it's in the stack of my Enterprise Multi-Cloud Lakehouse Modernization project, alongside Apache Iceberg, S3, ADLS Gen2, Trino and dbt."],
+    ["Snowflake", ["snowflake"], "Platforms & Architecture", "Snowflake sits in my platform stack alongside Databricks, Spark, Iceberg and Trino — lakehouse and warehouse architecture at enterprise scale is my core specialty."],
+    ["Apache Spark", ["apache spark", "spark"], "Platforms & Architecture", "Spark is my distributed-processing backbone: PySpark transformation workflows at Starschema and large-scale processing in my lakehouse work."],
+    ["Apache Iceberg", ["apache iceberg", "iceberg"], "Platforms & Architecture", "Iceberg is the centerpiece of my current role: I led the migration of a legacy Hadoop/Hive estate to an Apache Iceberg lakehouse on Amazon S3 — 2.5 PB migrated, with governed medallion models and automated compaction."],
+    ["Trino", ["trino"], "Platforms & Architecture", "I cut analytical query latency by 45% through Trino distributed query optimization on the Iceberg lakehouse at Truetech."],
+    ["Lakehouse Architecture", ["lakehouse"], "Platforms & Architecture", "Lakehouse architecture is my core strength: I modernized a 2.5 PB Hadoop/Hive estate into an Apache Iceberg lakehouse across AWS and Azure storage, with reusable ingestion frameworks, governed medallion models, automated compaction and Trino optimization (−45% query latency)."],
+    ["Data Mesh", ["data mesh"], "Platforms & Architecture", "Data mesh design is part of my platform-architecture practice, alongside lakehouse, medallion and Data Vault 2.0 modeling."],
+    ["Data Vault 2.0", ["data vault", "data vault 2.0"], "Platforms & Architecture", "At Solace (2016–2021) I designed enterprise data warehouses using Data Vault and dimensional modeling — star/snowflake schemas with lineage, access controls and governance."],
+    ["Dimensional Modeling", ["dimensional modeling", "dimensional modelling", "star schema", "snowflake schema", "data modeling", "data modelling"], "Platforms & Architecture", "I designed enterprise warehouses at Solace with dimensional modeling, star/snowflake schemas and Data Vault, and reusable governed data models at Starschema powering Tableau, Looker, Power BI and ML."],
+    ["Apache Airflow", ["apache airflow", "airflow"], "Engineering & Orchestration", "I built ETL/ELT pipelines orchestrated with Airflow at Starschema, alongside Azure Data Factory, Fivetran and Airbyte."],
+    ["dbt", ["dbt"], "Engineering & Orchestration", "I engineered governed transformation models in dbt at Starschema, and dbt is part of my lakehouse modernization stack at Truetech."],
+    ["Azure Data Factory", ["azure data factory", "data factory", "adf"], "Engineering & Orchestration", "I built ETL/ELT pipelines with Azure Data Factory at Starschema across distributed enterprise sources."],
+    ["Fivetran", ["fivetran"], "Engineering & Orchestration", "Fivetran was one of my ingestion tools at Starschema, alongside Airbyte, Airflow and Azure Data Factory."],
+    ["Airbyte", ["airbyte"], "Engineering & Orchestration", "Airbyte was part of my ingestion toolkit at Starschema, with Fivetran, Airflow and Azure Data Factory."],
+    ["ETL / ELT", ["etl", "elt", "data pipelines", "pipelines"], "Engineering & Orchestration", "ETL/ELT is my daily craft: Azure Data Factory, Airflow, Fivetran and Airbyte pipelines at Starschema; reusable ingestion frameworks for the Iceberg lakehouse and CDC streaming at Truetech."],
+    ["CDC", ["cdc", "change data capture"], "Engineering & Orchestration", "I design and operate CDC ingestion in my real-time platform at Truetech — Kafka and Flink streaming more than 450 million events daily with schema validation, replay and dead-letter processing."],
+    ["Apache Kafka", ["apache kafka", "kafka"], "Real-Time Processing", "Kafka is the backbone of my real-time platform at Truetech: with Flink and CDC it streams 450M+ events a day, with schema validation, event replay, dead-letter processing and SLA monitoring — and production data incidents down 60%."],
+    ["Apache Flink", ["apache flink", "flink"], "Real-Time Processing", "I architected the streaming layer on Kafka and Flink at Truetech — 450M+ events daily, low-latency analytics served through ClickHouse and Redis."],
+    ["AWS Kinesis", ["kinesis", "aws kinesis"], "Real-Time Processing", "Kinesis is part of my AWS streaming toolkit, alongside Kafka/Flink and Google Pub/Sub/Dataflow for near-real-time ingestion."],
+    ["Google Pub/Sub", ["pub/sub", "pubsub", "google pub/sub"], "Real-Time Processing", "I implemented near-real-time ingestion with Google Pub/Sub, Dataflow and Cloud Composer at Starschema, and Pub/Sub is in my production RAG infrastructure stack."],
+    ["Dataflow", ["dataflow"], "Real-Time Processing", "I used Google Dataflow with Pub/Sub and Cloud Composer for near-real-time ingestion at Starschema; it's also part of my RAG data-infrastructure stack."],
+    ["Event-Driven Architecture", ["event-driven", "event driven", "streaming"], "Real-Time Processing", "I design event-driven systems end to end: my Kafka/Flink/CDC platform at Truetech streams 450M+ events a day with replay, dead-letter handling and SLA monitoring, serving ClickHouse and Redis."],
+    ["AWS", ["aws", "amazon web services"], "Cloud Platforms", "AWS is my primary cloud at Truetech: the Iceberg lakehouse runs on Amazon S3, and I work with Glue, Redshift, EMR and Kinesis. I also architect across Azure and GCP."],
+    ["Azure", ["azure", "microsoft azure"], "Cloud Platforms", "On Azure I work with Synapse, ADLS Gen2, Data Factory and Cosmos DB — including the multi-cloud lakehouse spanning AWS and Azure storage, and Azure SQL Managed Instance modernization at Starschema."],
+    ["GCP", ["gcp", "google cloud"], "Cloud Platforms", "On GCP I work with BigQuery, Pub/Sub, Dataflow and Bigtable — near-real-time ingestion with Pub/Sub/Dataflow/Cloud Composer at Starschema."],
+    ["Amazon S3", ["s3", "amazon s3"], "Cloud Platforms", "My Iceberg lakehouse at Truetech runs on Amazon S3 — 2.5 PB migrated from Hadoop/Hive."],
+    ["AWS Glue", ["glue", "aws glue"], "Cloud Platforms", "Glue is part of my AWS toolkit alongside S3, Redshift, EMR and Kinesis."],
+    ["Amazon Redshift", ["redshift"], "Cloud Platforms", "Redshift is part of my AWS data-platform toolkit, alongside S3, Glue, EMR and Kinesis."],
+    ["Amazon EMR", ["emr"], "Cloud Platforms", "EMR is part of my AWS distributed-processing toolkit, alongside S3, Glue, Redshift and Kinesis."],
+    ["Azure Synapse", ["synapse"], "Cloud Platforms", "Synapse is part of my Azure toolkit, alongside ADLS Gen2, Data Factory and Cosmos DB."],
+    ["ADLS Gen2", ["adls", "adls gen2", "data lake storage"], "Cloud Platforms", "ADLS Gen2 is the Azure side of my multi-cloud Iceberg lakehouse, spanning AWS S3 and Azure storage."],
+    ["Cosmos DB", ["cosmos", "cosmos db"], "Cloud Platforms", "Cosmos DB is part of my Azure toolkit, alongside Synapse, ADLS Gen2 and Data Factory."],
+    ["BigQuery", ["bigquery"], "Cloud Platforms", "BigQuery is part of my GCP toolkit, alongside Pub/Sub, Dataflow and Bigtable."],
+    ["Bigtable", ["bigtable"], "Cloud Platforms", "Bigtable is part of my GCP toolkit, alongside BigQuery, Pub/Sub and Dataflow."],
+    ["PostgreSQL", ["postgresql", "postgres"], "Databases & Storage", "At Solace I optimized PostgreSQL (and MySQL) through query tuning, indexing and schema improvements — transactional throughput up 30%. I also use pgvector for vector search."],
+    ["MySQL", ["mysql"], "Databases & Storage", "At Solace I optimized MySQL and PostgreSQL through query tuning, indexing and schema improvements — transactional throughput up 30%."],
+    ["ClickHouse", ["clickhouse"], "Databases & Storage", "ClickHouse serves the low-latency analytics layer of my real-time streaming platform at Truetech, alongside Redis."],
+    ["Redis", ["redis"], "Databases & Storage", "Redis serves low-latency reads in my real-time streaming platform at Truetech, alongside ClickHouse."],
+    ["MongoDB", ["mongodb", "mongo"], "Databases & Storage", "MongoDB is in my database toolkit alongside PostgreSQL, MySQL, ClickHouse, Redis, Cassandra, DynamoDB and Neo4j."],
+    ["Cassandra", ["cassandra"], "Databases & Storage", "Cassandra is in my database toolkit alongside PostgreSQL, MySQL, ClickHouse, Redis, MongoDB, DynamoDB and Neo4j."],
+    ["DynamoDB", ["dynamodb"], "Databases & Storage", "DynamoDB is in my database toolkit alongside PostgreSQL, MySQL, ClickHouse, Redis, MongoDB, Cassandra and Neo4j."],
+    ["Neo4j", ["neo4j", "knowledge graph"], "Databases & Storage", "I combined Pinecone vector search with a Neo4j knowledge graph in my production RAG infrastructure — governed, with full metadata lineage and incremental index refresh."],
+    ["Amazon Aurora", ["aurora"], "Databases & Storage", "At Starschema I modernized relational environments on Amazon Aurora and Azure SQL Managed Instance — indexing, query optimization and read replicas."],
+    ["Azure SQL", ["azure sql"], "Databases & Storage", "At Starschema I modernized Azure SQL Managed Instance environments — indexing, query optimization and read replicas."],
+    ["Terraform", ["terraform"], "DevOps & Infrastructure", "I standardized platform provisioning with Terraform, Kubernetes, Helm and CI/CD at Truetech — part of how cloud infrastructure costs came down 35%."],
+    ["Kubernetes", ["kubernetes", "k8s"], "DevOps & Infrastructure", "Kubernetes (with Helm, Terraform and CI/CD) is how I standardized platform provisioning at Truetech."],
+    ["Docker", ["docker"], "DevOps & Infrastructure", "I improved deployment reliability with Docker, Jenkins and GitHub Actions CI/CD at Starschema."],
+    ["Helm", ["helm"], "DevOps & Infrastructure", "Helm is part of my platform-provisioning standard at Truetech, with Terraform, Kubernetes and CI/CD."],
+    ["GitHub Actions", ["github actions"], "DevOps & Infrastructure", "I used GitHub Actions CI/CD (with Docker and Jenkins) at Starschema to improve deployment reliability. My code is at " + GH + "."],
+    ["Jenkins", ["jenkins"], "DevOps & Infrastructure", "I improved deployment reliability with Jenkins, Docker and GitHub Actions CI/CD at Starschema."],
+    ["CI/CD", ["ci/cd", "cicd", "ci cd"], "DevOps & Infrastructure", "CI/CD is standard in my platforms: Docker, Jenkins and GitHub Actions at Starschema; Terraform, Kubernetes, Helm and CI/CD provisioning at Truetech."],
+    ["RAG", ["rag", "retrieval augmented", "retrieval-augmented"], "AI & ML Data Engineering", "I built production RAG data infrastructure at Truetech: document-processing, embedding and vector-indexing pipelines combining Pinecone vector search with a Neo4j knowledge graph, full metadata lineage, RBAC and incremental index refresh so answers stay governed and fresh."],
+    ["Vector Search", ["vector search", "vector database", "vector index", "embeddings", "embedding"], "AI & ML Data Engineering", "I build embedding and vector-indexing pipelines with Pinecone and pgvector, governed with metadata lineage and RBAC, as part of production RAG infrastructure."],
+    ["Pinecone", ["pinecone"], "AI & ML Data Engineering", "Pinecone powers the vector-search layer of my production RAG platform, combined with a Neo4j knowledge graph and incremental index refresh."],
+    ["pgvector", ["pgvector"], "AI & ML Data Engineering", "pgvector is in my vector-search toolkit alongside Pinecone, for embedding pipelines in production RAG infrastructure."],
+    ["Feature Stores", ["feature store", "feature stores", "feature engineering"], "AI & ML Data Engineering", "I build feature engineering and feature-store infrastructure for ML at Truetech, alongside embedding pipelines, vector search and RAG."],
+    ["MLOps", ["mlops"], "AI & ML Data Engineering", "MLOps sits in my AI data-engineering practice: feature stores, embedding pipelines, vector indexing and governed, always-fresh RAG infrastructure."],
+    ["Machine Learning / GenAI", ["machine learning", "genai", "generative ai", "llm", "llms", "ai infrastructure", "ml infrastructure"], "AI & ML Data Engineering", "I build the production data infrastructure behind ML and generative AI: feature engineering, embedding pipelines, Pinecone/pgvector vector search, a Neo4j knowledge graph and RAG — governed with lineage and RBAC."],
+    ["Data Contracts", ["data contracts", "data contract"], "Governance & Observability", "I established data contracts, schema validation and quality controls at Truetech — downstream production data incidents fell 60%."],
+    ["Data Quality", ["data quality", "great expectations"], "Governance & Observability", "Data quality is built into my platforms: data contracts, schema validation and quality controls (Great Expectations) reduced downstream production incidents by 60%."],
+    ["Lineage", ["lineage", "metadata"], "Governance & Observability", "I build full metadata lineage into my platforms — from warehouse governance at Solace to the governed, always-fresh RAG indexes at Truetech."],
+    ["RBAC / Access Control", ["rbac", "access control", "access controls"], "Governance & Observability", "RBAC and access controls run through my platforms — warehouse governance at Solace through to governed RAG infrastructure at Truetech, HIPAA/GDPR/SOC 2 aware."],
+    ["Grafana", ["grafana"], "Governance & Observability", "At Solace I implemented Grafana monitoring for performance, data freshness and SLAs. Datadog is also in my observability toolkit."],
+    ["Datadog", ["datadog"], "Governance & Observability", "Datadog is in my observability toolkit alongside Grafana, which I used at Solace for performance, freshness and SLA monitoring."],
+    ["Tableau", ["tableau"], "BI & Analytics", "At Starschema I designed reusable data models powering Tableau, Looker, Power BI and downstream ML."],
+    ["Looker", ["looker"], "BI & Analytics", "At Starschema I designed reusable data models powering Looker, Tableau, Power BI and downstream ML."],
+    ["Power BI", ["power bi", "powerbi"], "BI & Analytics", "At Starschema I designed reusable data models powering Power BI, Tableau, Looker and downstream ML."]
+  ];
+
+  /* ---- topic detail for follow-up questions ("tell me more", "impact?", "link?") ---- */
+  var TOPICS = {
+    truetech: {label: "my work at Truetech",
+      more: "At Truetech (Jan 2024 — Present) I lead architecture, development and modernization of enterprise data platforms for scalable analytics, operational reporting and AI-enabled applications:\n\n• Modernized Hadoop/Hive into an Apache Iceberg lakehouse on S3 (2.5 PB, −45% query latency via Trino)\n• Kafka/Flink/CDC streaming at 450M+ events/day\n• Production ML/GenAI data infrastructure: feature engineering, embeddings, vector search, RAG\n• Data contracts & quality controls: −60% production incidents\n• Workload optimization: −35% cloud cost\n• Terraform/Kubernetes/Helm/CI/CD provisioning; I mentor 12 data engineers and lead architecture reviews",
+      impact: "Measured impact at Truetech: 2.5 PB lakehouse modernized, 450M+ events streamed daily, −45% analytical query latency, −60% production data incidents, −35% cloud infrastructure cost, and 12 data engineers mentored.",
+      tools: "My Truetech stack: Apache Iceberg, S3, ADLS Gen2, Trino, Databricks, dbt, Kafka, Flink, CDC, ClickHouse, Redis, Python, Pinecone, Neo4j, Terraform, Kubernetes, Helm and CI/CD.",
+      when: "I've been at Truetech since January 2024 — it's my current role: Lead Data Architect & Principal Engineer.",
+      link: "The platforms I lead at Truetech are the three flagship projects here, with code at " + GH + " — lakehouse: " + REPO_LAKE + ", streaming: " + REPO_STREAM + ", RAG: " + REPO_RAG + "."},
+    starschema: {label: "my work at Starschema",
+      more: "At Starschema (Mar 2021 — Dec 2023), as Senior Data Engineer & Architect, I designed and delivered scalable cloud data solutions for enterprise analytics, BI and data-driven decision-making:\n\n• ETL/ELT with Azure Data Factory, Airflow, Fivetran and Airbyte\n• Transformations in Python, PySpark, Scala, SQL and dbt\n• Aurora & Azure SQL Managed Instance modernization (indexing, query optimization, read replicas)\n• Near-real-time ingestion with Pub/Sub, Dataflow and Cloud Composer\n• Reusable models powering Tableau, Looker, Power BI and ML; Docker/Jenkins/GitHub Actions CI/CD",
+      impact: "At Starschema the outcomes were multi-cloud pipelines, near-real-time ingestion and governed BI models powering Tableau, Looker, Power BI and downstream ML — with deployment reliability improved through Docker, Jenkins and GitHub Actions CI/CD.",
+      tools: "My Starschema stack: Azure Data Factory, Airflow, Fivetran, Airbyte, Python, PySpark, Scala, SQL, dbt, Pub/Sub, Dataflow, Cloud Composer, Aurora, Azure SQL, Docker, Jenkins and GitHub Actions.",
+      when: "I was at Starschema from March 2021 to December 2023 — Senior Data Engineer & Architect.",
+      link: "My current flagship work and code are at " + GH + "; the Starschema chapter is detailed in 02 · Experience on this page."},
+    solace: {label: "my work at Solace",
+      more: "At Solace (Jan 2016 — Feb 2021), as Data Architect, I designed enterprise data warehouses using dimensional modeling, star/snowflake schemas and Data Vault:\n\n• Automated integration pipelines in Python, SQL and Bash\n• PostgreSQL/MySQL optimization: +30% transactional throughput\n• Legacy Java/SQL modernized into Python distributed pipelines\n• Grafana monitoring for performance, freshness and SLAs; lineage, access controls and governance",
+      impact: "Measured impact at Solace: +30% transactional throughput from PostgreSQL/MySQL tuning, Data Vault warehouses with lineage and governance, and Grafana SLA/freshness monitoring.",
+      tools: "My Solace stack: Data Vault, dimensional modeling, Python, SQL, Bash, PostgreSQL, MySQL and Grafana.",
+      when: "I was at Solace from January 2016 to February 2021 — Data Architect. It's where my decade-plus in data platforms began.",
+      link: "The Solace chapter is detailed in 02 · Experience; my current code is at " + GH + "."},
+    lakehouse: {label: "the lakehouse modernization project",
+      more: "Enterprise Multi-Cloud Lakehouse Modernization — the challenge: a legacy Hadoop/Hive estate couldn't support petabyte-scale analytics (slow queries, rigid schemas, rising cost). I led the migration to a cloud-native Apache Iceberg lakehouse with reusable ingestion frameworks, governed medallion models, automated compaction and Trino optimization across AWS and Azure storage.\n\nResult: 2.5 PB migrated, −45% query latency, multi-cloud on AWS + Azure.\n\nCode: " + REPO_LAKE,
+      impact: "Lakehouse impact: 2.5 PB data migrated to Apache Iceberg, −45% analytical query latency, running multi-cloud across AWS S3 and Azure ADLS Gen2.",
+      tools: "Lakehouse stack: Apache Iceberg, AWS S3, ADLS Gen2, Trino, Databricks and dbt.",
+      when: "The lakehouse modernization is part of my current Truetech role (Jan 2024 — Present).",
+      link: "Here it is: " + REPO_LAKE + " — and my full profile is " + GH + "."},
+    streaming: {label: "the real-time streaming project",
+      more: "Real-Time Streaming & Event-Driven Data Platform — the challenge: stakeholders needed fresh, trustworthy data in seconds; batch delivered hours late with no replay or recovery. I architected a distributed platform on Kafka and Flink with CDC ingestion, schema validation, event replay, dead-letter processing and SLA monitoring, serving low-latency analytics through ClickHouse and Redis.\n\nResult: 450M+ events/day, real-time CDC, −60% data incidents.\n\nCode: " + REPO_STREAM,
+      impact: "Streaming impact: 450M+ events a day in real time via CDC, with −60% production data incidents thanks to schema validation, replay and dead-letter handling.",
+      tools: "Streaming stack: Apache Kafka, Apache Flink, CDC, ClickHouse and Redis — with Kinesis and Pub/Sub/Dataflow in my wider toolkit.",
+      when: "The streaming platform is part of my current Truetech role (Jan 2024 — Present).",
+      link: "Here it is: " + REPO_STREAM + " — and my full profile is " + GH + "."},
+    rag: {label: "the production RAG project",
+      more: "Production AI & RAG Data Infrastructure — the challenge: enterprise generative AI needed governed, always-fresh knowledge; stale, untracked indexes undermined answer quality and trust. I built document-processing, embedding and vector-indexing pipelines combining Pinecone vector search with a Neo4j knowledge graph, full metadata lineage and incremental index refresh.\n\nResult: a production RAG platform — governed (lineage & RBAC) and always fresh.\n\nCode: " + REPO_RAG,
+      impact: "RAG impact: a production, governed RAG platform — lineage and RBAC on every index, incremental refresh keeping knowledge always fresh for enterprise GenAI.",
+      tools: "RAG stack: Python, Pub/Sub, Dataflow, Pinecone and Neo4j — plus pgvector, embedding pipelines and feature stores in my wider AI toolkit.",
+      when: "The RAG infrastructure is part of my current Truetech role (Jan 2024 — Present).",
+      link: "Here it is: " + REPO_RAG + " — and my full profile is " + GH + "."},
+    experience: {label: "my experience",
+      more: "Three chapters, one thread — enterprise data platforms that stay fast, governed and reliable as volume grows:\n\n• Truetech (Jan 2024 — Present), Lead Data Architect & Principal Engineer: Iceberg lakehouse, 450M+/day streaming, production RAG.\n• Starschema (Mar 2021 — Dec 2023), Senior Data Engineer & Architect: Azure/GCP pipelines, dbt, near-real-time ingestion.\n• Solace (Jan 2016 — Feb 2021), Data Architect: Data Vault, dimensional modeling, +30% throughput.\n\nAsk me about any company by name for the detail.",
+      impact: "Career impact in numbers: 450M+ events/day, 2.5 PB lakehouse, −45% query latency, −60% data incidents, −35% cloud cost, +30% transactional throughput, 12 engineers mentored.",
+      tools: "Across my career: Python, SQL, PySpark, Scala · Databricks, Snowflake, Spark, Iceberg, Trino · Airflow, dbt, ADF, Fivetran · Kafka, Flink, Kinesis, Pub/Sub · AWS, Azure, GCP · Terraform, Kubernetes, Docker, CI/CD · RAG and vector search.",
+      when: "I've worked in enterprise data platforms since January 2016 — over a decade, across Solace, Starschema and now Truetech.",
+      link: "My code and projects: " + GH + " · this portfolio: " + SITE},
+    projects: {label: "my projects",
+      more: "My three flagship platforms, each a case study in 03 · Selected Projects:\n\n1. Enterprise Multi-Cloud Lakehouse Modernization — 2.5 PB to Iceberg, −45% latency. " + REPO_LAKE + "\n2. Real-Time Streaming Platform — Kafka/Flink/CDC, 450M+ events/day, −60% incidents. " + REPO_STREAM + "\n3. Production AI & RAG Infrastructure — Pinecone + Neo4j, governed and always fresh. " + REPO_RAG,
+      impact: "Combined project impact: 2.5 PB modernized, 450M+ events/day streamed, −45% query latency, −60% data incidents, and a governed production RAG platform.",
+      tools: "Project stacks — Lakehouse: Iceberg, S3, ADLS Gen2, Trino, Databricks, dbt. Streaming: Kafka, Flink, CDC, ClickHouse, Redis. RAG: Python, Pub/Sub, Dataflow, Pinecone, Neo4j.",
+      when: "All three flagship platforms are from my current Truetech role (Jan 2024 — Present).",
+      link: "All project links:\n• " + REPO_LAKE + "\n• " + REPO_STREAM + "\n• " + REPO_RAG + "\n• Profile: " + GH},
+    stack: {label: "my stack",
+      more: "My full stack, end to end (searchable in 04 · Skills):\n\n• Languages: Python, SQL, PySpark, Scala, Java, Bash\n• Platforms: Databricks, Snowflake, Spark, Iceberg, Trino, Lakehouse, Data Mesh, Data Vault 2.0\n• Engineering: Airflow, dbt, Azure Data Factory, Fivetran, Airbyte, ETL/ELT, CDC\n• Real-time: Kafka, Flink, Kinesis, Pub/Sub, Dataflow\n• Cloud: AWS, Azure, GCP\n• Databases: PostgreSQL, MySQL, ClickHouse, Redis, MongoDB, Cassandra, DynamoDB, Neo4j\n• DevOps: Terraform, Kubernetes, Docker, Helm, GitHub Actions, Jenkins, CI/CD\n• AI: RAG, vector search, Pinecone, pgvector, embeddings, feature stores, MLOps\n• Governance: data contracts, quality, Great Expectations, lineage, RBAC, Grafana/Datadog\n\nAsk about any single tool and I'll tell you where I used it.",
+      impact: "The stack delivers: 450M+ events/day, 2.5 PB lakehouse, −45% latency, −60% incidents, −35% cloud cost.",
+      tools: "Core tools: Python, SQL, PySpark · Iceberg, Trino, Databricks, Snowflake, Spark · Kafka, Flink, CDC · Airflow, dbt · AWS/Azure/GCP · Terraform, Kubernetes · Pinecone, Neo4j, RAG.",
+      when: "I've built this stack over a decade since 2016 — ask about any tool for where and when I used it.",
+      link: "See the tools in action: " + GH},
+    availability: {label: "my availability",
+      more: "I'm open to remote roles across the USA at Principal / Lead level: Data Engineering and Data Architecture, platform modernization, or streaming & AI infrastructure. I'm based in Grand Rapids, Michigan.\n\nSend the role, company and location via " + DM + " and I'll reply by email.",
+      impact: "What I bring: 450M+ events/day streaming, 2.5 PB lakehouse modernization, −45% latency, −60% incidents, −35% cloud cost — architecture ownership with hands-on engineering.",
+      tools: "For a role, my strongest fit: Iceberg/lakehouse, Kafka/Flink streaming, RAG infrastructure, multi-cloud AWS/Azure/GCP, Python/SQL/PySpark, Terraform/Kubernetes.",
+      when: "I'm open to remote USA roles now — timing and start date are best discussed directly. " + DM + " with the role details.",
+      link: "Reach me here: " + DM + " · " + MAIL + " · " + GH},
+    contact: {label: "contacting me",
+      more: "The Direct Message form is the fastest route: it opens your email app prefilled to " + MAIL + " — press send and it lands in my inbox. I reply to your email address.\n\n" + DM,
+      impact: "Include the role, company, location and what success looks like — the more detail, the better my reply.",
+      tools: "You can also see my work first: " + GH + " and the projects in 03 · Selected Projects.",
+      when: "Send a message any time — I reply by email to the address you provide. " + DM,
+      link: DM + " · " + MAIL + " · " + GH + " · " + SITE}
+  };
+
+  /* ---- intents ---- */
+  var INTENTS = [
+    {id:"greeting", topic:null, p:["hello","hi","hey","hi there","hey there","good morning","good afternoon","good evening","assalam o alaikum","assalamualaikum","salam","aoa"], w:["hello","hey","salam","aoa"],
+     a:"Hello, and welcome. I'm Aria Iqbal, Principal Data Engineer. Ask me about my experience, the companies I've worked at, my flagship projects, any tool in my stack, or my availability — or tap a question below.",
+     ur:"Wa alaikum assalam! Main Aria Iqbal hoon, Principal Data Engineer. Mere experience, companies, projects, stack ya availability ke baare mein kuch bhi poochhein — ya neeche diye sawalon par tap karein.",
+     chips:DEFAULT_CHIPS},
+    {id:"thanks", topic:null, p:["thank you","thanks a lot","shukriya","bohat shukriya","great thanks"], w:["thanks","thank","shukriya"],
+     a:"You're welcome. If you'd like to discuss a role or project, " + DM + " — I reply by email.",
+     ur:"Bohat shukriya! Agar kisi role ya project par baat karni ho to " + DM + " — main email par jawab dungi.",
+     chips:["Are you available for remote roles?","How do I contact you?","Show me your projects with GitHub links"]},
+    {id:"bye", topic:null, p:["goodbye","see you","allah hafiz","khuda hafiz"], w:["bye","goodbye"],
+     a:"Goodbye — thanks for visiting. My inbox is open any time: " + MAIL + ".",
+     ur:"Allah hafiz! Visit ka shukriya. Kabhi bhi message karein: " + MAIL + ".",
+     chips:DEFAULT_CHIPS},
+    {id:"bot", topic:null, p:["are you a bot","are you ai","are you an ai","are you human","are you real","real aria","chatgpt","are you a chatbot","is this ai","who is answering"], w:["chatbot","bot"],
+     a:"Good question — I'm the assistant on Aria's portfolio, answering in her voice from her actual experience, projects and stack on this page. For a direct conversation with Aria herself, " + DM + " or email " + MAIL + " and she replies personally.",
+     chips:["How do I contact you?","What is your experience?","Show me your projects with GitHub links"]},
+    {id:"who", topic:"experience", p:["who are you","about yourself","introduce yourself","tell me about yourself","your summary","elevator pitch","your profile","apka intro","aap kon","ap kon"], w:["introduce","summary"],
+     a:"I'm Aria Iqbal — Principal Data Engineer and Enterprise Data Architect based in Grand Rapids, Michigan, with over a decade of experience designing, building and modernizing enterprise-scale data platforms across AWS, Azure and GCP.\n\nCurrently Lead Data Architect & Principal Engineer at Truetech, where I lead an Apache Iceberg lakehouse (2.5 PB), Kafka/Flink streaming at 450M+ events a day, and production RAG infrastructure. Before that: Starschema (2021–2023) and Solace (2016–2021).\n\nI combine hands-on engineering with architectural ownership — mentoring 12 data engineers and leading architecture reviews.",
+     ur:"Main Aria Iqbal hoon — Principal Data Engineer aur Enterprise Data Architect, Grand Rapids, Michigan se. 10 saal se zyada experience hai AWS, Azure aur GCP par enterprise data platforms banane ka.\n\nAbhi Truetech mein Lead Data Architect & Principal Engineer hoon: 2.5 PB Iceberg lakehouse, 450M+ events/day streaming, aur production RAG infrastructure lead karti hoon. Pehle Starschema (2021–2023) aur Solace (2016–2021) mein kaam kiya.",
+     chips:["Which companies have you worked at?","Show me your projects with GitHub links","Are you available for remote roles?"]},
+    {id:"companies", topic:"experience", p:["which companies","companies have you worked","where have you worked","worked at","your employers","company list","kin companies","kahan kaam kiya","companies mein kaam"], w:["companies","employers","organizations","organisations"],
+     a:"I've worked at three companies:\n\n1. Truetech (Jan 2024 — Present) — Lead Data Architect & Principal Engineer. Iceberg lakehouse, 450M+ events/day streaming, production RAG; 12 engineers mentored.\n2. Starschema (Mar 2021 — Dec 2023) — Senior Data Engineer & Architect. Azure/GCP pipelines, dbt, near-real-time ingestion.\n3. Solace (Jan 2016 — Feb 2021) — Data Architect. Data Vault & dimensional warehouses; +30% throughput.\n\nAsk about any one by name for the full detail.",
+     ur:"Main ne teen companies mein kaam kiya hai:\n\n1. Truetech (Jan 2024 — Present) — Lead Data Architect & Principal Engineer.\n2. Starschema (Mar 2021 — Dec 2023) — Senior Data Engineer & Architect.\n3. Solace (Jan 2016 — Feb 2021) — Data Architect.\n\nKisi ek ka naam lein, poori detail dungi.",
+     chips:["Tell me about Truetech","Tell me about Starschema","Tell me about Solace","What is your experience?"]},
+    {id:"truetech", topic:"truetech", p:["truetech"], w:[],
+     a:"Truetech is my current company — Lead Data Architect & Principal Engineer since January 2024.\n\n" + TOPICS.truetech.more.split("\n\n")[1],
+     chips:["What was the impact at Truetech?","Which tools did you use there?","Show me your projects with GitHub links","Are you available for remote roles?"]},
+    {id:"starschema", topic:"starschema", p:["starschema"], w:[],
+     a:"Starschema — Senior Data Engineer & Architect, March 2021 to December 2023.\n\n" + TOPICS.starschema.more.split("\n\n")[1],
+     chips:["Which tools did you use at Starschema?","Tell me about Truetech","What is your experience?"]},
+    {id:"solace", topic:"solace", p:["solace"], w:[],
+     a:"Solace — Data Architect, January 2016 to February 2021.\n\n" + TOPICS.solace.more.split("\n\n")[1],
+     chips:["Which tools did you use at Solace?","Tell me about Starschema","What is your experience?"]},
+    {id:"current", topic:"truetech", p:["current role","current job","current company","currently work","currently working","where do you work now","your job title","your title","abhi kahan","current position"], w:["currently"],
+     a:"I'm currently Lead Data Architect & Principal Engineer at Truetech (since Jan 2024), leading enterprise data-platform architecture: the Iceberg lakehouse, 450M+ events/day streaming and production RAG infrastructure. I'm also open to remote Principal/Lead roles across the USA.",
+     ur:"Abhi main Truetech mein Lead Data Architect & Principal Engineer hoon (Jan 2024 se). Saath hi USA mein remote Principal/Lead roles ke liye open hoon.",
+     chips:["Tell me about Truetech","Are you available for remote roles?","How do I contact you?"]},
+    {id:"years", topic:"experience", p:["how many years","years of experience","total experience","kitna experience","kitne saal","experience kitna"], w:[],
+     a:"Over a decade — I've worked in enterprise data platforms since January 2016: Solace (2016–2021), Starschema (2021–2023), and Truetech (2024–Present), progressing from Data Architect to Lead Data Architect & Principal Engineer.",
+     ur:"10 saal se zyada — Jan 2016 se enterprise data platforms mein hoon: Solace (2016–2021), Starschema (2021–2023), aur ab Truetech (2024–Present).",
+     chips:["Which companies have you worked at?","What is your experience?","Show me your projects with GitHub links"]},
+    {id:"experience", topic:"experience", p:["your experience","work experience","work history","career history","professional background","your background","apka experience","aap ka experience","tajurba"], w:["experience","career","background"],
+     a:TOPICS.experience.more,
+     ur:"Mera experience teen chapters mein hai:\n\n• Truetech (Jan 2024 — Present) — Lead Data Architect & Principal Engineer: Iceberg lakehouse, 450M+ events/day streaming, production RAG.\n• Starschema (Mar 2021 — Dec 2023) — Senior Data Engineer & Architect: Azure/GCP pipelines, dbt, near-real-time ingestion.\n• Solace (Jan 2016 — Feb 2021) — Data Architect: Data Vault, dimensional modeling, +30% throughput.\n\nKisi company ka naam lein, detail dungi.",
+     chips:["Tell me about Truetech","What was your biggest impact?","Your core stack?","Are you available for remote roles?"]},
+    {id:"projects", topic:"projects", p:["your projects","show me your projects","selected work","flagship","case studies","projects dikhao","apke projects","aap ke projects","what have you built","what did you build"], w:["projects","portfolio","flagship"],
+     a:TOPICS.projects.more + "\n\nAsk about any project by name — lakehouse, streaming or RAG — for the challenge, architecture and outcome.",
+     ur:"Mere teen flagship projects:\n\n1. Enterprise Multi-Cloud Lakehouse Modernization — 2.5 PB Iceberg, −45% latency.\n2. Real-Time Streaming Platform — Kafka/Flink/CDC, 450M+ events/day, −60% incidents.\n3. Production AI & RAG Infrastructure — Pinecone + Neo4j, governed aur always fresh.\n\nGitHub links ke liye poochhein, ya kisi project ka naam lein.",
+     chips:["Tell me about the lakehouse project","Tell me about the streaming project","Tell me about the RAG project","GitHub links please"]},
+    {id:"lakehouseProject", topic:"lakehouse", p:["lakehouse project","lakehouse modernization","modernization project"], w:[],
+     a:TOPICS.lakehouse.more,
+     chips:["What was the impact?","Which tools were used?","Tell me about the streaming project","GitHub links please"]},
+    {id:"streamingProject", topic:"streaming", p:["streaming project","real time streaming","real-time project","real time project","event platform","streaming platform"], w:[],
+     a:TOPICS.streaming.more,
+     chips:["What was the impact?","Which tools were used?","Tell me about the RAG project","GitHub links please"]},
+    {id:"ragProject", topic:"rag", p:["rag project","ai project","production rag","rag infrastructure","ai infrastructure project"], w:[],
+     a:TOPICS.rag.more,
+     chips:["What was the impact?","Which tools were used?","Tell me about the lakehouse project","GitHub links please"]},
+    {id:"githubLinks", topic:"projects", p:["github links","project links","repo links","repository links","code links","links please","github link","repo link"], w:[],
+     a:"Here are my verified GitHub links:\n\n• Profile: " + GH + "\n• Lakehouse: " + REPO_LAKE + "\n• Streaming: " + REPO_STREAM + "\n• AI / RAG: " + REPO_RAG + "\n• This portfolio: " + SITE,
+     ur:"Ye rahe mere verified GitHub links:\n\n• Profile: " + GH + "\n• Lakehouse: " + REPO_LAKE + "\n• Streaming: " + REPO_STREAM + "\n• AI / RAG: " + REPO_RAG,
+     chips:["Tell me about the lakehouse project","Tell me about the streaming project","How do I contact you?"]},
+    {id:"github", topic:"projects", p:["your github","github profile","open source"], w:["github","repositories","repos"],
+     a:"My GitHub is " + GH + " — Principal Data Engineer | Enterprise Data Architect | Lakehouse, Streaming, Cloud & AI Data Infrastructure.\n\nFlagship repositories: " + REPO_LAKE + " · " + REPO_STREAM + " · " + REPO_RAG + ".",
+     chips:["GitHub links please","Show me your projects with GitHub links","What is your experience?"]},
+    {id:"stack", topic:"stack", p:["your stack","core stack","tech stack","your skills","skill set","technologies you use","tools you use","apki skills","aap ki skills","konse tools","kaun se tools"], w:["stack","skills","technologies","tools"],
+     a:TOPICS.stack.more,
+     ur:"Mera core stack: Python, SQL, PySpark, Scala · Databricks, Snowflake, Spark, Iceberg, Trino · Airflow, dbt, Azure Data Factory, Fivetran · Kafka, Flink, Kinesis, Pub/Sub · AWS, Azure, GCP · Terraform, Kubernetes, Docker, CI/CD · RAG, vector search, feature stores.\n\nKisi ek tool ka naam lein — bataungi kahan use kiya.",
+     chips:["Do you know Kafka and Iceberg?","Do you know Databricks and Snowflake?","Your cloud experience?","Show me your projects with GitHub links"]},
+    {id:"progLanguages", topic:"stack", p:["programming languages","coding languages","languages do you code","languages you know"], w:[],
+     a:"My programming languages: Python, SQL, PySpark, Scala, Java and Bash. Python and SQL run through my whole career — from Solace integration pipelines to today's RAG infrastructure; PySpark/Scala powered transformations at Starschema.",
+     chips:["Your core stack?","Do you know Python and SQL?","What is your experience?"]},
+    {id:"spokenLanguages", topic:"contact", p:["spoken languages","languages do you speak","speak english","which languages"], w:[],
+     a:"My portfolio focuses on my technical profile, so spoken languages aren't listed here. For anything like that, " + DM + " and I'll answer directly by email.",
+     chips:["How do I contact you?","Your core stack?","Are you available for remote roles?"]},
+    {id:"cloud", topic:"stack", p:["cloud experience","which clouds","multi-cloud","multicloud","cloud platforms"], w:["cloud"],
+     a:"I work across all three clouds:\n\n• AWS — S3, Glue, Redshift, EMR, Kinesis (my Iceberg lakehouse runs on S3)\n• Azure — Synapse, ADLS Gen2, Data Factory, Cosmos DB (multi-cloud lakehouse spans AWS + Azure)\n• GCP — BigQuery, Pub/Sub, Dataflow, Bigtable (near-real-time ingestion at Starschema)\n\nAsk about any single service and I'll tell you where I used it.",
+     chips:["Do you know AWS and Azure?","Tell me about the lakehouse project","Your core stack?"]},
+    {id:"metrics", topic:"experience", p:["biggest impact","your impact","measured impact","key achievements","achievements","accomplishments","results you delivered","metrics","numbers","biggest achievement","proudest"], w:["impact","achievements","metrics","results"],
+     a:"Measured outcomes from my platforms:\n\n• 450M+ events streamed daily (Kafka/Flink/CDC)\n• 2.5 PB lakehouse modernized to Apache Iceberg\n• −45% analytical query latency (Trino optimization)\n• −60% production data incidents (contracts, schema validation, quality controls)\n• −35% cloud infrastructure cost (workload optimization, right-sizing)\n• +30% transactional throughput (PostgreSQL/MySQL tuning)\n• 12 data engineers mentored",
+     chips:["Tell me about Truetech","Show me your projects with GitHub links","Are you available for remote roles?"]},
+    {id:"challenge", topic:"experience", p:["biggest challenge","hardest problem","difficult project","toughest"], w:["challenge"],
+     a:"The hardest problems I've led: migrating a 2.5 PB legacy Hadoop/Hive estate to an Iceberg lakehouse without losing governance — reusable ingestion, medallion models, automated compaction, Trino tuning for −45% latency — and making 450M+ events/day trustworthy in real time with schema validation, replay and dead-letter recovery (−60% incidents). Both are case studies in 03 · Selected Projects.",
+     chips:["Tell me about the lakehouse project","Tell me about the streaming project","What was your biggest impact?"]},
+    {id:"leadership", topic:"truetech", p:["leadership","team size","mentor","mentoring","manage a team","people management","lead a team","architecture reviews"], w:["leadership","mentor","mentoring","mentored"],
+     a:"I combine hands-on engineering with architectural ownership: at Truetech I mentor 12 data engineers, lead architecture reviews, and standardized platform provisioning with Terraform, Kubernetes, Helm and CI/CD — contributing to −35% cloud cost and −60% production incidents. For management-scope specifics, " + DM + ".",
+     chips:["Tell me about Truetech","What was your biggest impact?","Are you available for remote roles?"]},
+    {id:"governance", topic:"stack", p:["governance","compliance","hipaa","gdpr","soc 2","security","data security"], w:["governance","compliance","security"],
+     a:"Governance is built into my platforms, not bolted on: data contracts, schema validation, quality controls (Great Expectations), full metadata lineage and RBAC — HIPAA, GDPR and SOC 2 aware. Those controls cut downstream production incidents by 60%, and the same governance wraps my RAG indexes.",
+     chips:["Do you know data contracts and lineage?","Tell me about the RAG project","Your core stack?"]},
+    {id:"cost", topic:"truetech", p:["cost optimization","cost saving","reduce cost","cloud cost","optimize cost","performance tuning","query optimization","latency"], w:["cost","latency","optimization","performance"],
+     a:"Performance and cost outcomes I've delivered:\n\n• −45% analytical query latency — Trino optimization on the Iceberg lakehouse\n• −35% cloud infrastructure cost — workload optimization, right-sizing, resource governance\n• +30% transactional throughput — PostgreSQL/MySQL query tuning, indexing, schema improvements\n• Aurora / Azure SQL modernization — indexing, query optimization, read replicas",
+     chips:["Tell me about the lakehouse project","What was your biggest impact?","Your core stack?"]},
+    {id:"monitoring", topic:"stack", p:["monitoring","observability","alerting","sla"], w:["monitoring","observability"],
+     a:"Observability is part of my platform design: Grafana monitoring for performance, data freshness and SLAs at Solace; SLA monitoring, replay and dead-letter processing on the streaming platform at Truetech; Datadog in my toolkit.",
+     chips:["Tell me about the streaming project","Your core stack?","What is your experience?"]},
+    {id:"availability", topic:"availability", p:["are you available","your availability","open to work","open to roles","looking for a job","looking for work","available for","hire you","hiring","job opportunity","new role","available ho","kaam chahiye","job chahiye"], w:["available","availability","hiring","opportunity"],
+     a:TOPICS.availability.more,
+     ur:"Ji, main USA mein remote Principal / Lead Data Engineering aur Data Architecture roles ke liye open hoon — platform modernization, streaming aur AI infrastructure mera focus hai. Grand Rapids, Michigan mein based hoon.\n\nRole ki detail ke saath " + DM + " karein, main email par jawab dungi.",
+     chips:["How do I contact you?","What is your experience?","Show me your projects with GitHub links"]},
+    {id:"whyHire", topic:"availability", p:["why should we hire","why hire you","your strengths","strengths","best fit","what makes you","unique"], w:["strengths"],
+     a:"Three reasons teams bring me in:\n\n1. Scale with proof — 450M+ events/day streaming and a 2.5 PB lakehouse migration, with measured outcomes (−45% latency, −60% incidents, −35% cost).\n2. Architecture + hands-on — I lead architecture reviews and mentor 12 engineers, and I still build the pipelines myself.\n3. Modern stack, governed — Iceberg, Kafka/Flink, RAG/vector search across AWS/Azure/GCP, with contracts, lineage and RBAC built in.\n\nIf that matches your role, " + DM + ".",
+     chips:["What was your biggest impact?","Are you available for remote roles?","How do I contact you?"]},
+    {id:"weakness", topic:"availability", p:["your weakness","weaknesses","areas of improvement"], w:["weakness"],
+     a:"I'd rather show you my work than trade clichés: the projects and measured impact on this page are the honest picture. For a real conversation about fit, strengths and gaps for your specific role, " + DM + " and let's talk properly.",
+     chips:["What was your biggest impact?","How do I contact you?","Are you available for remote roles?"]},
+    {id:"remote", topic:"availability", p:["remote work","work remotely","remote roles","remote job","work from home","hybrid","onsite","on-site","in office"], w:["remote","hybrid","onsite"],
+     a:"I'm based in Grand Rapids, Michigan and open to remote roles across the USA — that's my working model with distributed teams. For hybrid/onsite arrangements, " + DM + " with the location and we'll discuss.",
+     chips:["Where are you based?","Are you available for remote roles?","How do I contact you?"]},
+    {id:"location", topic:"availability", p:["can you relocate","willing to relocate","relocate","relocation","where are you based","where do you live","your location","based where","kahan rehti","kahan based"], w:["location","based","relocate","relocation"],
+     a:"I'm based in Grand Rapids, Michigan, and I work remotely with teams across the USA. If your role involves relocation, " + DM + " with the details and we'll discuss.",
+     ur:"Main Grand Rapids, Michigan mein based hoon aur USA bhar ki teams ke saath remote kaam karti hoon.",
+     chips:["Are you available for remote roles?","How do I contact you?","What is your experience?"]},
+    {id:"contractType", topic:"availability", p:["contract or full","full-time or contract","contract role","full time role","full-time role","part-time","part time","freelance","consulting","engagement type","contract basis"], w:["contract","freelance","consulting"],
+     a:"I'm open to remote Principal/Lead Data Engineering and Data Architecture engagements across the USA — platform modernization, streaming and AI infrastructure. Engagement type (contract, full-time or consulting) depends on the role and scope, so " + DM + " with the details and I'll reply by email.",
+     chips:["Are you available for remote roles?","How do I contact you?","What is your experience?"]},
+    {id:"salary", topic:"availability", p:["salary","compensation","your rate","hourly rate","pay expectation","expected pay","kitni salary","salary kitni","rate kya"], w:["salary","compensation","rate","pay"],
+     a:"Compensation depends on the role, level and scope — I don't publish a number here because the right figure follows the work. " + DM + " with the role details and we'll discuss it directly.",
+     ur:"Salary role aur scope par depend karti hai — yahan number publish nahi karti. Role ki detail ke saath " + DM + " karein, phir directly baat kar lete hain.",
+     chips:["Are you available for remote roles?","How do I contact you?","What is your experience?"]},
+    {id:"visa", topic:"contact", p:["work authorization","work authorisation","visa","sponsorship","citizen","citizenship","green card","authorized to work","eligible to work"], w:["visa","sponsorship","citizenship"],
+     a:"Work-authorization details aren't published on my portfolio — that's a direct conversation. " + DM + " or email " + MAIL + " with the role details and I'll answer personally.",
+     chips:["How do I contact you?","Are you available for remote roles?","Where are you based?"]},
+    {id:"notice", topic:"availability", p:["notice period","start date","when can you start","joining date","available to start","how soon"], w:["notice"],
+     a:"I'm open to remote USA roles now; exact start timing depends on the role and transition, so it's best discussed directly. " + DM + " with the role and your timeline and I'll reply by email.",
+     chips:["Are you available for remote roles?","How do I contact you?","What is your experience?"]},
+    {id:"interview", topic:"contact", p:["schedule a call","schedule an interview","book a call","book a meeting","interview","set up a call","talk to you","speak with you","call with you","meeting"], w:["interview","meeting"],
+     a:"I'd be glad to talk. Send the role, company and a few times that work for you via " + DM + " (or " + MAIL + ") and I'll reply by email to set it up.",
+     chips:["How do I contact you?","Are you available for remote roles?","What is your experience?"]},
+    {id:"contact", topic:"contact", p:["contact you","contact info","your email","email address","reach you","get in touch","message you","contact kaise","email kya","rabta"], w:["contact","email","reach"],
+     a:TOPICS.contact.more + "\n\nEmail: " + MAIL + " · GitHub: " + GH + " · Portfolio: " + SITE,
+     ur:"Sab se tez tareeqa Direct Message form hai — aapki email app " + MAIL + " par prefilled khul jayegi, send dabayein aur message mere inbox mein aa jayega. Main aapke email par jawab dungi.\n\n" + DM,
+     chips:["Are you available for remote roles?","What is your experience?","Show me your projects with GitHub links"]},
+    {id:"phone", topic:"contact", p:["phone number","your phone","mobile number","whatsapp","call you directly"], w:["phone","whatsapp"],
+     a:"I don't publish a phone number here — email is my direct line: " + MAIL + ", or use the " + DM + " form and I'll reply to your address.",
+     chips:["How do I contact you?","Are you available for remote roles?"]},
+    {id:"resume", topic:"contact", p:["your resume","your cv","resume please","send resume","download resume","linkedin"], w:["resume","cv","linkedin"],
+     a:"This portfolio carries my full experience, projects and stack — and it's the link on my résumé: " + SITE + ". For the résumé document itself or anything not covered here, " + DM + " or email " + MAIL + ". My code: " + GH + ".",
+     chips:["How do I contact you?","What is your experience?","GitHub links please"]},
+    {id:"education", topic:"experience", p:["your education","your degree","where did you study","university","college","studied","qualification"], w:["education","degree","university"],
+     a:"I hold a Bachelor's Degree in Computer Science from the University of Engineering and Technology (UET). My decade-plus of enterprise platform work since 2016 is detailed in 02 · Experience.",
+     chips:["What is your experience?","Your core stack?","Which companies have you worked at?"]},
+    {id:"certifications", topic:"contact", p:["certifications","certified","certificates","aws certified","azure certified"], w:["certification","certifications","certified"],
+     a:"Certifications aren't listed on my portfolio — my profile here is built on a decade of delivered platforms and measured impact. If a specific certification matters for your role, " + DM + " and ask me directly.",
+     chips:["What was your biggest impact?","How do I contact you?","Your core stack?"]},
+    {id:"industries", topic:"experience", p:["which industries","industry experience","domain experience","which domains","clients","client names"], w:["industries","industry","domain","clients"],
+     a:"My work has been enterprise data platforms supporting scalable analytics, operational reporting, BI and AI-enabled applications — at Truetech, Starschema and Solace. Specific client details beyond my employers aren't published here; " + DM + " if you need more for a role.",
+     chips:["Which companies have you worked at?","What is your experience?","How do I contact you?"]},
+    {id:"references", topic:"contact", p:["references","reference check"], w:["references"],
+     a:"References are something I handle directly during a hiring process rather than publishing here. " + DM + " with the role details and we'll take it from there.",
+     chips:["How do I contact you?","Are you available for remote roles?"]},
+    {id:"personal", topic:null, p:["how old","your age","married","your gender","date of birth"], w:["age"],
+     a:"I keep this portfolio focused on my professional work. Happy to answer anything about my experience, projects, stack or availability — or " + DM + " for a direct conversation.",
+     chips:DEFAULT_CHIPS},
+    {id:"help", topic:null, p:["help","what can you do","what can i ask","help me","options","menu"], w:["help"],
+     a:"Ask me anything about Aria's work, for example:\n\n• \"Which companies have you worked at?\"\n• \"Tell me about the streaming project\"\n• \"Do you know Kafka?\" (any tool in the stack)\n• \"What was your biggest impact?\"\n• \"Are you available for remote roles?\"\n• \"How do I contact you?\"\n\nFollow-ups work too — after an answer, try \"tell me more\", \"what was the impact?\" or \"link?\"",
+     chips:DEFAULT_CHIPS}
+  ];
+
+  var FALLBACK = "That's outside what my portfolio covers, so I won't guess. I can answer in detail about:\n\n• Experience & companies (Truetech, Starschema, Solace)\n• Flagship projects (lakehouse, streaming, RAG) with GitHub links\n• Any tool in my stack — just name it, e.g. \"Do you know Kafka?\"\n• Availability, location and how to reach me\n\nFor anything else, " + DM + " and I'll reply by email.";
+  var FALLBACK_UR = "Ye sawal mere portfolio ke scope se bahar hai, is liye guess nahi karungi. Main in topics par detail mein jawab de sakti hoon:\n\n• Experience aur companies (Truetech, Starschema, Solace)\n• Flagship projects (lakehouse, streaming, RAG) GitHub links ke saath\n• Stack ka koi bhi tool — bas naam lein, masalan \"Kafka aata hai?\"\n• Availability, location aur contact\n\nIs ke ilawa kuch bhi ho to " + DM + " karein, email par jawab dungi.";
+
+  /* ---- normalization & matching ---- */
+  function normalize(q) {
+    var s = " " + String(q).toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/what's/g, "what is").replace(/who's/g, "who is")
+      .replace(/i'm/g, "i am").replace(/you're/g, "you are")
+      .replace(/you've/g, "you have").replace(/don't/g, "do not")
+      .replace(/can't/g, "cannot").replace(/won't/g, "will not")
+      .replace(/[^a-z0-9+#/ ]+/g, " ")
+      .replace(/\s+/g, " ") + " ";
+    return s;
   }
+  function stem(w) {
+    if (w.length > 5 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+    if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+    if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+    if (w.length > 4 && /es$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function tokensOf(s) { return s.trim().split(" ").filter(Boolean); }
+  function hasPhrase(s, phrase) { return s.indexOf(" " + phrase + " ") !== -1; }
+
+  var URDU_WORDS = ["kya","kaise","kahan","kitna","kitni","kitne","aap","apka","apki","apke","mujhe","batao","bataein","dikhao","shukriya","salam","kaam","tajurba","chahiye","hoon","hai","mein","kon","kaun","konse","kaun se","rehti","karoon","karo","salary kitni"];
+  var URDU_STRONG = ["kaise","kahan","kitni","kitna","apka","apki","dikhao","batao","tajurba","chahiye","karoon","shukriya"];
+  function isUrdu(s, toks) {
+    var hits = 0;
+    URDU_WORDS.forEach(function (w) { if (hasPhrase(s, w)) hits++; });
+    var strong = URDU_STRONG.some(function (w) { return hasPhrase(s, w); });
+    return strong || hits >= 2 || hasPhrase(s, "shukriya") || hasPhrase(s, "assalam") || hasPhrase(s, "salam");
+  }
+
+  function findSkills(s) {
+    var found = [], used = [];
+    var sorted = SKILLS.slice().sort(function (a, b) {
+      var la = Math.max.apply(null, a[1].map(function (x) { return x.length; }));
+      var lb = Math.max.apply(null, b[1].map(function (x) { return x.length; }));
+      return lb - la;
+    });
+    sorted.forEach(function (sk) {
+      for (var i = 0; i < sk[1].length; i++) {
+        var alias = sk[1][i];
+        if (hasPhrase(s, alias)) {
+          var overlaps = used.some(function (u) { return alias.indexOf(u) !== -1 || u.indexOf(alias) !== -1; });
+          if (!overlaps) { found.push(sk); used.push(alias); }
+          break;
+        }
+      }
+    });
+    return found;
+  }
+  function levenshtein(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[m][n];
+  }
+  function fuzzySkill(word) {
+    if (word.length < 4) return null;
+    var best = null, bestD = 3;
+    SKILLS.forEach(function (sk) {
+      sk[1].forEach(function (alias) {
+        if (alias.indexOf(" ") !== -1 || alias.indexOf("/") !== -1) return;
+        var d = levenshtein(word, alias);
+        if (d < bestD && d <= (word.length >= 5 ? 2 : 1)) { bestD = d; best = sk; }
+      });
+    });
+    return best;
+  }
+
+  function scoreIntents(s, toks) {
+    var stems = {};
+    toks.forEach(function (t) { stems[stem(t)] = true; });
+    return INTENTS.map(function (it) {
+      var score = 0;
+      it.p.forEach(function (ph) {
+        if (hasPhrase(s, ph)) score += 6 + ph.split(" ").length * 3;
+      });
+      it.w.forEach(function (w) { if (stems[stem(w)]) score += 2; });
+      if (["truetech","starschema","solace","lakehouseProject","streamingProject","ragProject","githubLinks"].indexOf(it.id) !== -1) score = Math.round(score * 1.6);
+      return { intent: it, score: score };
+    }).filter(function (r) { return r.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; });
+  }
+
+  var lastTopic = null, lastSkill = null, lastIntent = null;
+
+  function skillAnswer(skills, urdu) {
+    if (skills.length === 1) {
+      var sk = skills[0];
+      return { html: "Yes — " + sk[0] + " is in my " + sk[2] + " toolkit. " + sk[3],
+               chips: ["Your core stack?", "Show me your projects with GitHub links", "Are you available for remote roles?"] };
+    }
+    var lines = skills.slice(0, 4).map(function (sk) { return "• " + sk[0] + " — " + sk[3]; });
+    return { html: "Yes, all of these are in my stack:\n\n" + lines.join("\n\n"),
+             chips: ["Your core stack?", "Show me your projects with GitHub links", "How do I contact you?"] };
+  }
+
+  function aspectOf(s) {
+    if (/\b(impact|results|outcome|outcomes|metrics|numbers|achievements)\b/.test(s)) return "impact";
+    if (/\b(tools|technologies|tech stack|stack used|built with|used there|used in it)\b/.test(s)) return "tools";
+    if (/\b(link|links|github|repo|repository|code)\b/.test(s)) return "link";
+    if (/\b(when|how long|period|dates|duration|since when)\b/.test(s)) return "when";
+    if (/\b(more|detail|details|elaborate|expand|continue|go on|and then)\b/.test(s)) return "more";
+    return null;
+  }
+
+  function respond(q) {
+    var s = normalize(q);
+    var toks = tokensOf(s);
+    var urdu = isUrdu(s, toks);
+    var skills = findSkills(s);
+    var ranked = scoreIntents(s, toks);
+    var top = ranked[0] || null;
+    var aspect = aspectOf(s);
+    var followUp = /\b(more|detail|details|elaborate|expand|continue|that|it|there|this|them|those)\b/.test(s) || toks.length <= 5;
+
+    /* follow-up about the previous topic: "tell me more", "impact?", "link?" */
+    var namedNew = skills.length > 0 || (top && top.score >= 12 && top.intent.topic && top.intent.topic !== lastTopic);
+    if (lastTopic && TOPICS[lastTopic] && aspect && followUp && !namedNew &&
+        !(top && top.score >= 15 && ["contact","availability","salary","visa","notice","interview"].indexOf(top.intent.id) !== -1)) {
+      var t = TOPICS[lastTopic];
+      return { html: t[aspect] || t.more,
+               chips: ["Tell me more", "What was the impact?", "Which tools were used?", "GitHub links please", "How do I contact you?"] };
+    }
+    if (lastSkill && /\b(where|when) did you use (it|that)\b/.test(s)) {
+      return { html: lastSkill[3], chips: ["Your core stack?", "Show me your projects with GitHub links", "How do I contact you?"] };
+    }
+
+    if (aspect && aspect !== "more" && top && top.score >= 9 && top.intent.topic && TOPICS[top.intent.topic] &&
+        ["truetech","starschema","solace","lakehouseProject","streamingProject","ragProject"].indexOf(top.intent.id) !== -1) {
+      lastTopic = top.intent.topic; lastIntent = top.intent.id;
+      return { html: TOPICS[top.intent.topic][aspect],
+               chips: ["Tell me more", "What was the impact?", "Which tools were used?", "GitHub links please", "How do I contact you?"] };
+    }
+    if (aspect && !lastTopic && toks.length <= 5 && (!top || top.score < 9)) {
+      var generic = { impact: TOPICS.experience.impact, tools: TOPICS.stack.tools,
+        link: TOPICS.projects.link, when: TOPICS.experience.when, more: TOPICS.experience.more };
+      return { html: generic[aspect], chips: DEFAULT_CHIPS };
+    }
+
+    /* specific tool questions win over generic intents */
+    var skillQuestion = /\b(know|use|used|using|experience with|familiar|proficient|expert|worked with|work with|aata|aati|ata hai|experience hai)\b/.test(s) || toks.length <= 3;
+    if (skills.length && (skillQuestion || !top || top.score < 12)) {
+      lastSkill = skills[0]; lastTopic = "stack"; lastIntent = "skill";
+      var sa = skillAnswer(skills, urdu);
+      if (urdu) sa.html = "Ji bilkul. " + sa.html.replace(/^Yes — /, "").replace(/^Yes, all of these are in my stack:/, "Ye sab mere stack mein hain:");
+      return sa;
+    }
+
+    if (top && top.score >= 6) {
+      var it = top.intent;
+      var html = (urdu && it.ur) ? it.ur : it.a;
+      /* combine a second strong, distinct intent ("experience and stack?") */
+      var second = ranked[1];
+      if (second && second.score >= 9 && second.score >= top.score * 0.55 &&
+          second.intent.id !== it.id && second.intent.topic !== it.topic &&
+          ["greeting","thanks","bye","bot","help"].indexOf(second.intent.id) === -1 &&
+          /\band\b|\baur\b/.test(s)) {
+        html += "\n\n" + ((urdu && second.intent.ur) ? second.intent.ur : second.intent.a);
+      }
+      if (skills.length && it.topic !== "stack") {
+        html += "\n\nOn " + skills[0][0] + " specifically: " + skills[0][3];
+        lastSkill = skills[0];
+      }
+      if (it.topic) lastTopic = it.topic;
+      lastIntent = it.id;
+      return { html: html, chips: it.chips || DEFAULT_CHIPS };
+    }
+
+    /* "do you know X?" where X is not in the index — be honest, suggest near matches */
+    var m = s.match(/\b(?:know|used|use|familiar with|experience with|worked with|work with)\s+([a-z0-9+#]+(?: [a-z0-9+#]+)?)\s*$/);
+    if (m) {
+      var cand = m[1].trim().replace(/\b(the|a|an)\b/g, "").trim();
+      var fuzzy = fuzzySkill(cand.split(" ")[0]);
+      if (fuzzy) {
+        lastSkill = fuzzy; lastTopic = "stack";
+        return { html: "Did you mean " + fuzzy[0] + "? Yes — " + fuzzy[3],
+                 chips: ["Your core stack?", "Show me your projects with GitHub links", "How do I contact you?"] };
+      }
+      if (cand && ["it","that","this","them"].indexOf(cand) === -1) {
+        return { html: "\"" + cand + "\" isn't in the stack I publish here, so I won't claim it. My closest strengths are lakehouse/streaming/RAG platforms across AWS, Azure and GCP — the full index is in 04 · Skills. If it's essential for your role, " + DM + " and ask me directly.",
+                 chips: ["Your core stack?", "What is your experience?", "How do I contact you?"] };
+      }
+    }
+    /* typo'd tool name on its own, e.g. "kafak" */
+    if (toks.length <= 4) {
+      var skip = {help:1,what:1,your:1,work:1,team:1,data:1,role:1,jobs:1,more:1,tell:1,about:1,have:1,with:1,that:1,this:1,please:1,thanks:1};
+      for (var i = 0; i < toks.length; i++) {
+        if (skip[toks[i]]) continue;
+        var f = fuzzySkill(toks[i]);
+        if (f && toks[i].length >= 4) {
+          lastSkill = f; lastTopic = "stack";
+          return { html: "Did you mean " + f[0] + "? Yes — " + f[3],
+                   chips: ["Your core stack?", "Show me your projects with GitHub links", "How do I contact you?"] };
+        }
+      }
+    }
+
+    return { html: urdu ? FALLBACK_UR : FALLBACK, chips: DEFAULT_CHIPS };
+  }
+
   function addMsg(text, who){
     var div = document.createElement("div");
     div.className = "msg " + who;
@@ -1580,24 +2054,28 @@ footer{position:relative;z-index:2;padding:100px 0 calc(124px + var(--bottom-pad
   function botReply(q){
     var typing = addMsg('<span class="typing"><i></i><i></i><i></i></span>', "bot");
     setTimeout(function(){
-      typing.innerHTML = answer(q);
+      var r = respond(q);
+      typing.innerHTML = r.html;
+      renderChips(r.chips);
       bodyEl.scrollTop = bodyEl.scrollHeight;
     }, reduced ? 60 : 680);
   }
-  ["Which companies have you worked at?", "Show me your projects with GitHub links",
-   "What is your experience?", "Your core stack?",
-   "Are you available for remote roles?", "How do I contact you?"].forEach(function(text){
-    var b = document.createElement("button");
-    b.type = "button"; b.textContent = text;
-    b.addEventListener("click", function(){ addMsg(text, "user"); botReply(text); });
-    suggestEl.appendChild(b);
-  });
+  function renderChips(list){
+    suggestEl.innerHTML = "";
+    (list || DEFAULT_CHIPS).forEach(function(text){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = text;
+      b.addEventListener("click", function(){ addMsg(text, "user"); botReply(text); });
+      suggestEl.appendChild(b);
+    });
+  }
+  renderChips(DEFAULT_CHIPS);
   function openChat(){
     panel.classList.add("open");
     launch.setAttribute("aria-expanded", "true");
     if (!greeted) {
       greeted = true;
-      addMsg("Hi, I'm Aria Iqbal. Ask me about the companies I've worked at, my flagship projects and their GitHub links, my stack, or my availability — or tap a question below.", "bot");
+      addMsg("Hi, I'm Aria Iqbal, Principal Data Engineer. Ask me anything about my work — companies, flagship projects with GitHub links, any tool in my stack (try \"Do you know Kafka?\"), my impact, or my availability. Follow-ups work too: after an answer, ask \"tell me more\" or \"what was the impact?\"", "bot");
     }
     setTimeout(function(){ chatInput.focus(); }, 90);
   }
